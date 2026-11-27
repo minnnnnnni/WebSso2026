@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>WebSso - 같은 글감, 다른 이야기</title><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#8a1731","relay-badge-bg":"#f0edf8","on-primary-fixed":"#220754","relay-badge-ink":"#5f4a93","on-secondary":"#ffffff","on-accent":"#ffffff","muted":"#625f72","outline-variant":"#cbc4d1","on-secondary-fixed-variant":"#46464e","on-primary":"#ffffff","hairline":"#dfdde7","secondary":"#5e5d66","tertiary-fixed-dim":"#ffb2b9","secondary-fixed":"#e4e1ec","primary-fixed":"#e9ddff","outline":"#7a7581","on-tertiary":"#ffffff","accent-soft":"#f0edf8","secondary-container":"#e4e1ec","surface-dim":"#dbd7ef","surface-variant":"#e4e0f7","primary-fixed-dim":"#d0bcff","surface-container-highest":"#e4e0f7","on-surface":"#1b1a2a","error-container":"#ffdad6","primary-container":"#5f4a93","surface-container-high":"#e9e5fd","secondary-fixed-dim":"#c7c5d0","accent":"#5f4a93","inverse-on-surface":"#f3eeff","tertiary-fixed":"#ffdadc","on-primary-container":"#d6c4ff","inverse-primary":"#d0bcff","surface-container-low":"#f6f2ff","surface-bright":"#fcf8ff","primary":"#47327a","paper":"#ffffff","tertiary-container":"#a02940","on-error-container":"#93000a","on-primary-fixed-variant":"#4f3a82","on-surface-variant":"#494550","on-error":"#ffffff","background":"#fcf8ff","surface-tint":"#67529b","surface-container":"#efebff","on-tertiary-container":"#ffbbc0","tertiary":"#7f0e2b","surface-container-lowest":"#ffffff","surface":"#fcf8ff","error":"#a12a41","on-secondary-fixed":"#1b1b22","on-background":"#1b1a2a","ink":"#242334","on-secondary-container":"#64636d","on-tertiary-fixed":"#40000f","inverse-surface":"#302f40"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"0.75rem","space-lg":"1.25rem","space-sm":"0.5rem","space-xs":"0.25rem","margin-mobile":"1rem","gutter-compact":"0.75rem","space-xl":"2rem","margin":"2rem","gutter":"1.25rem"},fontFamily:{"label-sm":["Pretendard"],"prompt-display":["Pretendard"],"label-lg":["Pretendard"],"label-md":["Pretendard"],"manuscript-serif":["Noto Serif"],"body-md":["Pretendard"],"headline-lg":["Pretendard"],"prompt-question":["Pretendard"],"counter-tabular":["Pretendard"],"headline-lg-mobile":["Pretendard"],"body-lg":["Pretendard"],"headline-md":["Pretendard"]},fontSize:{"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"prompt-display":["20px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["15px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"600"}],"manuscript-serif":["17px",{"lineHeight":"32px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"prompt-question":["15px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"counter-tabular":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["17px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-accent-soft selection:text-accent" style="background-color: rgb(255, 255, 255); color: rgb(24, 24, 27);"><header class="fixed top-0 left-0 right-0 z-50 bg-paper/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 max-w-7xl mx-auto px-12 flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group text-decoration-none" data-path="todays-prompt" href="#"><span class="font-headline-md text-headline-md text-ink tracking-tight font-bold flex items-center">WebSso<span class="inline-block w-1.5 h-1.5 rounded-full bg-accent ml-0.5 group-hover:scale-125 transition-transform"></span></span><span class="hidden lg:inline-block font-label-sm text-label-sm text-muted pl-space-xs border-l border-hairline">같은 글감, 다른 이야기</span></a><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-[#e2dfff] text-[#006495] font-semibold rounded-lg"><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="todays-prompt" href="#">오늘의 글감</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="prompt-archive" href="#">글감 보관함</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="explore" href="#">탐색</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="about" href="#">소개</a></nav></div><div class="flex items-center gap-space-md"><a class="inline-flex items-center justify-center gap-1.5 px-space-md py-1.5 rounded-lg bg-accent text-on-accent font-label-md text-label-md shadow-[0_1px_4px_rgba(95,74,147,0.2)] hover:bg-primary transition-colors" data-path="write-editor" href="#" style="background-color: rgb(0, 100, 149); color: rgb(255, 255, 255); box-shadow: rgba(0, 100, 149, 0.25) 0px 1px 4px;"><span class="material-symbols-outlined text-[17px]">edit_note</span><span>글쓰기</span></a><button aria-label="알림 목록" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer ring-offset-2 ring-primary/20 hover:ring-2 transition-all" style="background-color: rgb(0, 100, 149);"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full flex-1 pt-14 bg-background" style="background-color: rgb(255, 255, 255);"><div class="flex flex-col w-full">
+<!-- Top Editor Sticky Sub-bar -->
+<aside aria-label="원고 편집기 상태 및 동작 도구 모음" class="sticky top-14 z-40 w-full bg-paper/95 backdrop-blur-md shadow-sm" style="background-color: rgb(255, 255, 255); border-bottom: 1px solid rgb(229, 229, 232);">
+<div class="max-w-[1440px] mx-auto px-12 flex items-center justify-between gap-space-md py-3">
+<!-- Left: Navigation & Prompt Link -->
+<div class="flex items-center gap-space-md min-w-0">
+<a class="group flex items-center gap-1.5 text-on-surface-variant hover:text-accent transition-colors px-2 py-1 rounded-lg hover:bg-surface-container-low shrink-0" data-path="todays-prompt" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="font-label-sm text-label-sm">오늘의 글감</span>
+</a>
+<div class="hidden xl:flex items-center gap-2 bg-relay-badge-bg px-2.5 py-1 rounded-full shrink-0" style="background-color: rgb(240, 240, 242); color: rgb(24, 24, 27);">
+<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" style="background-color: rgb(255, 42, 133);"></span>
+<span class="font-label-sm text-label-sm text-relay-badge-ink font-semibold" style="color: rgb(255, 42, 133);">11.25 글감</span>
+</div>
+<p class="font-label-sm text-label-sm text-ink font-medium truncate hidden md:block max-w-[280px] lg:max-w-[360px]">
+          그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다
+        </p>
+<span class="hidden md:inline-block w-px h-3.5 bg-outline-variant/40 shrink-0"></span>
+<div class="flex items-center gap-1.5 text-muted shrink-0">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-label-sm text-label-sm" id="autoSaveIndicator">브라우저 자동 저장 14:24</span>
+</div>
+</div>
+<!-- Center: Character & Word Counter -->
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-1 rounded-full shadow-inner shrink-0" style="background-color: rgb(242, 242, 244); border: 1px solid rgb(229, 229, 232);">
+<div class="flex items-center gap-2">
+<div class="relative w-6 h-6 flex items-center justify-center">
+<!-- Inline SVG Gauge (Under 2KB, semantic, dynamic visual element) -->
+<svg class="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
+<path class="text-outline-variant/30" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-accent transition-all duration-300" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="charGaugeCircle" stroke="currentColor" stroke-dasharray="9.1, 100" stroke-linecap="round" stroke-width="3.5" style="stroke: rgb(38, 140, 129);"></path>
+</svg>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-counter-tabular text-counter-tabular text-ink font-bold" id="charCountCurrent">274</span>
+<span class="font-counter-tabular text-counter-tabular text-muted">/</span>
+<span class="font-counter-tabular text-counter-tabular text-muted">3,000자</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-muted bg-paper px-2 py-0.5 rounded-full shadow-sm">공백 포함</span>
+</div>
+<!-- Right: Action Controls -->
+<div class="flex items-center gap-space-sm shrink-0"><div class="relative group/cast"><button id="castDropdownBtn" type="button" class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-sm bg-surface-container-low hover:bg-surface-container text-ink font-label-md text-label-md border border-hairline/60 transition-colors"><span class="material-symbols-outlined text-[17px] text-accent">group</span><span>등장인물 (2)</span><span class="material-symbols-outlined text-[15px] text-muted">arrow_drop_down</span></button><div class="absolute right-0 top-full mt-1.5 w-72 bg-paper border border-hairline/60 rounded-sm shadow-xl p-space-md hidden group-hover/cast:flex flex-col gap-2 z-50 animate-in fade-in duration-150"><div class="flex items-center justify-between pb-1 border-b border-hairline/40"><span class="font-label-sm text-label-sm text-ink font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-accent">group</span><span>화자 목록 (2명)</span></span><span class="font-counter-tabular text-counter-tabular text-muted">Tab 전환 대상</span></div><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between p-1.5 rounded-sm bg-surface-container-low/70 hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2 min-w-0"><div class="w-6 h-6 rounded-sm bg-accent text-on-accent font-label-sm text-[11px] font-bold flex items-center justify-center shrink-0">은</div><div class="flex items-center gap-1 min-w-0"><span class="font-label-md text-label-md text-ink font-bold truncate">은우</span><span class="px-1 py-0.2 rounded-sm bg-relay-badge-bg text-[10px] text-accent font-semibold" style="background-color: rgba(255, 42, 133, 0.12); color: rgb(255, 42, 133);">주인공</span></div></div><button type="button" onclick="insertDialogueFor('은우')" aria-label="은우 대사 삽입" class="px-1.5 py-0.5 rounded-sm text-accent hover:bg-paper font-label-sm text-[11px] transition-all border border-hairline/40">대사 추가</button></div><div class="flex items-center justify-between p-1.5 rounded-sm bg-surface-container-low/70 hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-2 min-w-0"><div class="w-6 h-6 rounded-sm bg-surface-container-highest text-ink font-label-sm text-[11px] font-bold flex items-center justify-center shrink-0">도</div><span class="font-label-md text-label-md text-ink font-bold truncate">도현</span></div><button type="button" onclick="insertDialogueFor('도현')" aria-label="도현 대사 삽입" class="px-1.5 py-0.5 rounded-sm text-accent hover:bg-paper font-label-sm text-[11px] transition-all border border-hairline/40">대사 추가</button></div></div><button id="addCharacterBtnCompact" type="button" onclick="alert('새 등장인물 추가 창이 열립니다.')" class="w-full py-1.5 px-2 rounded-sm border border-dashed border-hairline bg-surface-container-low hover:bg-surface-container text-accent font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 transition-colors mt-0.5"><span class="material-symbols-outlined text-[15px]">person_add</span><span>새 등장인물 추가</span></button></div></div>
+<button class="hidden sm:inline-flex items-center gap-1.5 px-space-md py-1.5 text-on-surface-variant hover:text-ink hover:bg-surface-container transition-colors rounded-sm" id="readerPreviewBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-label-md text-label-md">미리보기</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 text-on-surface-variant hover:text-ink hover:bg-surface-container transition-colors rounded-sm" id="manualSaveBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span class="font-label-md text-label-md">임시저장</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-lg py-1.5 font-label-md text-label-md shadow-sm transition-all active:scale-[0.98] rounded-sm font-bold" id="publishModalBtn" style="background-color: rgb(255, 212, 0); color: rgb(17, 24, 39);" type="button"><span class="material-symbols-outlined text-[18px]">send</span><span>공개하기</span></button>
+</div>
+</div>
+</aside>
+<!-- Studio Workspace: 3-Column Studio Layout -->
+<div class="w-full max-w-[1440px] mx-auto px-12 py-space-xl"><div class="grid grid-cols-1 items-start lg:grid-cols-12 gap-space-xl">
+<!-- LEFT SIDEBAR: Structure, Metadata & Prompt (cols: 3) -->
+<aside aria-label="원고 설정 및 글감 정보" class="hidden lg:flex lg:col-span-3 flex-col sticky top-[120px] gap-space-lg"><!-- Manuscript Info Card -->
+<div class="bg-paper p-6 rounded-sm border border-hairline/60 shadow-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-muted uppercase tracking-wider">원고 정보</span>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-high font-label-sm text-label-sm text-primary font-medium" style="background-color: rgb(203, 230, 255); color: rgb(0, 76, 115);">단편 · 1회차</span>
+</div>
+<div class="flex items-center gap-2 text-ink pt-1">
+<span class="material-symbols-outlined text-accent text-[20px]" style="color: rgb(0, 100, 149);">auto_stories</span>
+<span class="font-label-md text-label-md font-bold">오리지널 연재 초안</span>
+</div>
+</div>
+<!-- Prompt Reference Card -->
+<div class="bg-surface-container-low p-6 rounded-sm border border-hairline/60 flex flex-col gap-space-sm shadow-xs relative overflow-hidden" style="background-color: rgb(255, 255, 255); border: 1px solid rgba(38, 140, 129, 0.25);">
+<div class="flex items-center gap-1.5 text-accent font-label-sm text-label-sm font-semibold" style="color: rgb(24, 24, 27);">
+<span class="material-symbols-outlined text-[16px]">lightbulb</span>
+<span>연결된 오늘 글감</span>
+</div>
+<blockquote class="font-prompt-display text-[15px] leading-snug text-ink font-semibold pl-2.5 border-l-2 border-accent" style="border-left: 3px solid rgb(38, 140, 129); color: rgb(24, 24, 27);">
+            “그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다”
+          </blockquote>
+<div class="bg-paper/80 p-4 rounded-sm border border-hairline/40 mt-1">
+<p class="font-label-sm text-label-sm text-muted leading-relaxed">
+<strong class="text-ink font-semibold">일상 기록 질문:</strong> 누군가와 말하지 않고도 통했던 순간이나, 마음속에 묻어두고 싶었던 기억이 있나요?
+            </p>
+</div>
+</div>
+<!-- Tag Selection Card (FR-005) -->
+<div class="bg-paper p-6 rounded-sm border border-hairline/60 shadow-xs flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-ink font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent" style="color: rgb(0, 100, 149);">sell</span>
+<span>글 유형 분류</span>
+</span>
+<div aria-label="작품 분류 선택" class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-low rounded-sm" role="radiogroup">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="manuscript_tag" type="radio" value="fiction">
+<div class="text-center py-1.5 rounded-sm font-label-sm text-label-sm text-muted font-bold transition-all" style="background-color: rgb(255, 212, 0); color: rgb(17, 24, 39);">창작</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="manuscript_tag" type="radio" value="daily">
+<div class="text-center py-1.5 rounded-sm font-label-sm text-label-sm text-muted peer-checked:bg-accent peer-checked:text-on-accent peer-checked:font-semibold transition-all">
+                오늘의 기록
+              </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="manuscript_tag" type="radio" value="none">
+<div class="text-center py-1.5 rounded-sm font-label-sm text-label-sm text-muted peer-checked:bg-accent peer-checked:text-on-accent peer-checked:font-semibold transition-all">
+                태그 없음
+              </div>
+</label>
+</div>
+</div>
+<!-- Relay Writing Toggle (FR-008) -->
+<div class="bg-paper p-6 rounded-sm border border-hairline/60 shadow-xs flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-ink font-semibold flex items-center gap-1.5 cursor-pointer" for="relayToggle">
+<span class="material-symbols-outlined text-accent text-[18px]">alt_route</span>
+<span>릴레이 집필 허용</span>
+</label>
+<button aria-checked="true" class="w-10 h-5 bg-accent rounded-sm p-0.5 transition-colors relative focus:outline-none focus:ring-2 focus:ring-accent/30" id="relayToggle" role="switch" type="button" style="background-color: rgb(255, 212, 0);">
+<span class="block w-4 h-4 bg-paper rounded-sm shadow-sm transform translate-x-5 transition-transform" id="relayToggleKnob"></span>
+</button>
+</div>
+<p class="font-label-sm text-label-sm text-muted leading-relaxed" id="relayDescription">
+            ‘창작’ 선택 시 다른 작가가 이 원고의 다음 챕터를 이어 쓸 수 있도록 허용합니다. (현재 허용됨)
+          </p>
+</div>
+<!-- Keyboard Shortcuts Reference -->
+<div class="bg-surface-container-low/70 p-6 rounded-sm border border-hairline/60 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-muted font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">keyboard</span>
+<span>단축키 안내</span>
+</span>
+<ul class="flex flex-col gap-1.5 font-label-sm text-label-sm text-ink">
+<li class="flex items-center justify-between">
+<span class="text-muted">새 블록 생성</span>
+<kbd class="px-1.5 py-0.5 bg-paper rounded-sm border border-hairline/60 font-mono text-[11px] text-ink">Enter</kbd>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-muted">블록 내 줄바꿈</span>
+<kbd class="px-1.5 py-0.5 bg-paper rounded-sm border border-hairline/60 font-mono text-[11px] text-ink">Shift+Enter</kbd>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-muted">서술 ↔ 인물 대사</span>
+<kbd class="px-1.5 py-0.5 bg-paper rounded-sm border border-hairline/60 font-mono text-[11px] text-ink">Tab</kbd>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-muted">캐릭터 역방향 순환</span>
+<kbd class="px-1.5 py-0.5 bg-paper rounded-sm border border-hairline/60 font-mono text-[11px] text-ink">Shift+Tab</kbd>
+</li>
+</ul>
+</div></aside>
+<!-- CENTER COLUMN: Main Focused Manuscript Sheet (cols: 9) -->
+<main class="w-full flex flex-col gap-space-lg lg:col-span-9" style="background-color: rgb(255, 255, 255);">
+<!-- The Clean Manuscript Paper Container -->
+<div class="w-full bg-paper shadow-sm sm:p-10 lg:p-12 min-h-[780px] flex flex-col transition-all rounded-sm p-space-xl" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(229, 229, 232); box-shadow: rgba(0, 0, 0, 0.03) 0px 1px 3px;">
+<!-- Editable Manuscript Title -->
+<div class="pb-space-lg mb-space-lg relative group">
+<input aria-label="원고 제목" class="w-full font-headline-lg text-headline-md sm:text-headline-lg text-ink font-bold bg-transparent outline-none placeholder:text-muted/40 transition-colors" id="manuscriptTitle" placeholder="작품의 제목을 입력하세요..." type="text" value="시계탑 아래에서 주운 열쇠는 누구의 것도 아니었다.">
+<div class="h-0.5 w-12 bg-accent/30 group-focus-within:w-full group-focus-within:bg-accent transition-all duration-300 mt-2"></div>
+</div>
+<!-- Blocks Editor Canvas (SRS FR-012: Unified Narration + Dialogue Bubbles) -->
+<div class="flex flex-col flex-1 gap-space-xl px-4" id="editorBlockList">
+<!-- Block 1: Narration (서술) -->
+<div class="group/block relative flex flex-col rounded-lg hover:bg-surface-container-low/40 transition-colors p-6" data-block-type="narration">
+<div class="flex items-center justify-between opacity-0 group-hover/block:opacity-100 transition-opacity mb-1">
+<span class="font-label-sm text-label-sm text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">notes</span> 서술 블록
+                </span>
+<div class="flex items-center gap-1">
+<button aria-label="대사 블록으로 전환" class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-accent-soft text-ink hover:text-accent font-label-sm text-[11px] transition-colors" onclick="toggleSpeaker(this)" type="button">
+                    대사로 전환 (Tab)
+                  </button>
+</div>
+</div>
+<div aria-label="서술 입력란" aria-multiline="true" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[48px]" role="textbox">우리는 열쇠의 주인을 찾는 대신, 이 열쇠로 열 수 있는 상자를 각자 만들어 보기로 했다. 도현은 넓은 나무상자를 가져왔고, 나는 서랍장 구석에 있던 쇠상자를 꺼냈다.</div>
+</div>
+<!-- Block 2: Dialogue - Speaker '도현' -->
+<div class="group/block relative flex items-start gap-space-md rounded-xl hover:bg-surface-container-low/30 transition-colors p-6" data-block-type="dialogue" data-speaker="도현">
+<!-- Speaker Initial Circle / Avatar -->
+<div class="shrink-0 pt-0.5">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-ink font-label-md text-label-md font-bold shadow-xs" style="background-color: rgb(229, 229, 232); color: rgb(24, 24, 27); border: 1px solid rgb(220, 220, 224);">
+                  도
+                </div>
+</div>
+<!-- Speech Bubble & Metadata -->
+<div class="flex flex-col gap-1 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-accent flex items-center gap-1" style="color: rgb(0, 100, 149);">
+<span>도현</span>
+<button aria-label="화자 변경" class="material-symbols-outlined text-[14px] text-muted hover:text-accent" onclick="cycleSpeakerName(this)" type="button">swap_horiz</button>
+</span>
+<span class="font-label-sm text-[11px] text-muted opacity-0 group-hover/block:opacity-100 transition-opacity">대사 블록</span>
+</div>
+<!-- Bubble Container (#F0EDF8 specified in DESIGN.md) -->
+<div class="bg-accent-soft text-ink rounded-2xl rounded-tl-sm px-6 py-4 shadow-xs" style="background-color: rgb(244, 244, 246); border: 1px solid rgb(229, 229, 232); color: rgb(24, 24, 27);">
+<div aria-label="도현 대사 입력란" aria-multiline="true" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[30px]" role="textbox">“어느 상자에도 열쇠는 맞지 않지만, 아무도 실망하지 않은 채 조용히 서로의 상자를 마주 보았다.”</div>
+</div>
+</div>
+</div>
+<!-- Block 3: Dialogue - Speaker '은우' -->
+<div class="group/block relative flex items-start gap-space-md rounded-xl hover:bg-surface-container-low/30 transition-colors p-6" data-block-type="dialogue" data-speaker="은우">
+<!-- Speaker Initial Circle / Avatar -->
+<div class="shrink-0 pt-0.5">
+<div class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center font-label-md text-label-md font-bold shadow-xs" style="background-color: rgb(255, 42, 133); color: rgb(255, 255, 255);">
+                  은
+                </div>
+</div>
+<!-- Speech Bubble & Metadata -->
+<div class="flex flex-col gap-1 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary flex items-center gap-1">
+<span>은우</span>
+<span class="text-[11px] font-normal text-muted">(주인공)</span>
+<button aria-label="화자 변경" class="material-symbols-outlined text-[14px] text-muted hover:text-accent" onclick="cycleSpeakerName(this)" type="button">swap_horiz</button>
+</span>
+<span class="font-label-sm text-[11px] text-muted opacity-0 group-hover/block:opacity-100 transition-opacity">대사 블록</span>
+</div>
+<!-- Bubble Container -->
+<div class="bg-surface-container-high text-ink rounded-2xl rounded-tl-sm px-6 py-4 shadow-xs" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(229, 229, 232); color: rgb(24, 24, 27);">
+<div aria-label="은우 대사 입력란" aria-multiline="true" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[30px]" role="textbox">“비밀을 묻어두는 건 더 이상 무서운 일이 아니야. 이제는 함께 나눈 약속이 되었으니까.”</div>
+</div>
+</div>
+</div>
+<!-- Block 4: Active Focus Block with blinking hint & shortcut floating pill -->
+<div class="group/block relative flex flex-col rounded-lg bg-surface-container-low/60 transition-all p-6" id="activeEditorBlock" style="background-color: rgba(137, 255, 242, 0.08); border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgba(38, 140, 129, 0.25) rgba(38, 140, 129, 0.25) rgba(38, 140, 129, 0.25) rgb(38, 140, 129);">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-accent font-semibold flex items-center gap-1" style="color: rgb(38, 140, 129);">
+<span class="w-1.5 h-1.5 rounded-full bg-accent animate-ping" style="background-color: rgb(38, 140, 129);"></span>
+<span>작성 중인 서술</span>
+</span>
+<span class="font-label-sm text-label-sm text-muted bg-paper px-2 py-0.5 rounded shadow-xs">
+                  Tab 키: 인물 대사로 즉시 전환
+                </span>
+</div>
+<div aria-label="현재 활성 작성 블록" aria-multiline="true" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[72px]" data-placeholder="Enter로 줄바꿈, Tab 키로 캐릭터 대사로 전환하세요..." id="activeDraftInput" role="textbox">그 약속은 오래된 회중시계의 초침 소리처럼, 우리 둘만의 침묵 속에 가만히 내려앉았다.</div>
+</div>
+</div>
+<!-- Canvas Bottom Append Hint -->
+<div class="mt-space-xl pt-space-md flex items-center justify-between text-muted border-t border-hairline/60 px-4">
+<span class="font-label-sm text-label-sm">원고지 마침표 모드 적용 중</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-ink font-label-sm text-label-sm transition-colors flex items-center gap-1" onclick="insertNewBlock('narration')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span> 서술 추가
+              </button>
+<button class="px-2.5 py-1 rounded-lg bg-accent-soft hover:bg-relay-badge-bg text-accent font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" onclick="insertNewBlock('dialogue')" type="button" style="background-color: rgb(24, 24, 27); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[16px]">chat</span> 대사 추가
+              </button>
+</div>
+</div>
+</div>
+</main>
+</div></div>
+<!-- Publishing Modal Overlay (Hidden by default, triggered by '공개하기') -->
+<div class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm hidden items-center justify-center p-4" id="publishModalOverlay">
+<div class="w-full max-w-md bg-paper rounded-2xl p-6 shadow-xl flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-ink font-bold">원고를 발행하시겠습니까?</h3>
+<button aria-label="모달 닫기" class="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-ink hover:bg-surface-container-low" onclick="togglePublishModal(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-xl flex flex-col gap-2 text-label-sm font-label-sm">
+<div class="flex justify-between">
+<span class="text-muted">연결 글감</span>
+<span class="text-ink font-semibold truncate max-w-[200px]">그날 이후, 우리는 비밀을...</span>
+</div>
+<div class="flex justify-between">
+<span class="text-muted">총 분량</span>
+<span class="text-accent font-bold">1,240자 / 3,000자</span>
+</div>
+<div class="flex justify-between">
+<span class="text-muted">릴레이 집필 상태</span>
+<span class="text-ink font-semibold">허용 (오픈 릴레이)</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-muted">
+        발행 후에는 오늘의 글감 피드 및 탐색 페이지에 실시간으로 등록되며, 독자들의 응원과 릴레이 작성을 받으실 수 있습니다.
+      </p>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-space-md py-2 rounded-lg text-muted hover:text-ink font-label-md text-label-md" onclick="togglePublishModal(false)" type="button">
+          계속 수정하기
+        </button>
+<button class="px-space-lg py-2 rounded-lg font-label-md text-label-md font-bold transition-all shadow-sm" onclick="alert('성공적으로 발행되었습니다!'); togglePublishModal(false);" style="background-color: rgb(255, 212, 0); color: rgb(17, 24, 39);" type="button">최종 발행 확정</button>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript Logic -->
+<script>
+    (function initWebSsoEditor() {
+      const activeInput = document.getElementById('activeDraftInput');
+      const charCounter = document.getElementById('charCountCurrent');
+      const gaugeCircle = document.getElementById('charGaugeCircle');
+      const relayToggle = document.getElementById('relayToggle');
+      const relayKnob = document.getElementById('relayToggleKnob');
+      const relayDesc = document.getElementById('relayDescription');
+      const publishModalBtn = document.getElementById('publishModalBtn');
+      const publishOverlay = document.getElementById('publishModalOverlay');
+      const manualSaveBtn = document.getElementById('manualSaveBtn');
+      const autoSaveIndicator = document.getElementById('autoSaveIndicator');
+
+      // 1. Character count calculation across all blocks
+      function updateFullCharCount() {
+        const titleText = document.getElementById('manuscriptTitle')?.value || '';
+        const blocks = document.querySelectorAll('.editor-editable-block');
+        let total = titleText.length;
+        blocks.forEach(b => {
+          total += (b.innerText || '').length;
+        });
+
+        if (charCounter) {
+          charCounter.textContent = total.toLocaleString('ko-KR');
+          if (total > 3000) {
+            charCounter.classList.add('text-error');
+            charCounter.classList.remove('text-ink');
+          } else {
+            charCounter.classList.remove('text-error');
+            charCounter.classList.add('text-ink');
+          }
+        }
+
+        if (gaugeCircle) {
+          const ratio = Math.min(total / 3000, 1.0);
+          const dash = (ratio * 100).toFixed(1);
+          gaugeCircle.setAttribute('stroke-dasharray', `${dash}, 100`);
+          if (total > 3000) {
+            gaugeCircle.setAttribute('class', 'text-error transition-all duration-300');
+          } else {
+            gaugeCircle.setAttribute('class', 'text-accent transition-all duration-300');
+          }
+        }
+      }
+
+      // 2. Real-time typing listeners
+      document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('editor-editable-block') || e.target.id === 'manuscriptTitle') {
+          updateFullCharCount();
+        }
+      });
+
+      // 3. Tab Key handler for switching between Narration & Dialogue
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          const target = e.target.closest('.group\\/block');
+          if (target && target.contains(document.activeElement)) {
+            e.preventDefault();
+            toggleSpeaker(target);
+          }
+        }
+      });
+
+      // 4. Relay toggle switch interaction
+      if (relayToggle) {
+        let isRelayOn = true;
+        relayToggle.addEventListener('click', () => {
+          isRelayOn = !isRelayOn;
+          relayToggle.setAttribute('aria-checked', String(isRelayOn));
+          if (isRelayOn) {
+            relayToggle.classList.remove('bg-surface-container-highest');
+            relayToggle.classList.add('bg-accent');
+            relayKnob.classList.add('translate-x-4');
+            relayDesc.textContent = "‘창작’ 선택 시 다른 작가가 이 원고의 다음 챕터를 이어 쓸 수 있도록 허용합니다. (현재 허용됨)";
+          } else {
+            relayToggle.classList.remove('bg-accent');
+            relayToggle.classList.add('bg-surface-container-highest');
+            relayKnob.classList.remove('translate-x-4');
+            relayDesc.textContent = "릴레이 집필이 비활성화되었습니다. 원작 단독 발행으로 등록됩니다.";
+          }
+        });
+      }
+
+      // 5. Manual save simulation
+      if (manualSaveBtn) {
+        manualSaveBtn.addEventListener('click', () => {
+          const now = new Date();
+          const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          if (autoSaveIndicator) {
+            autoSaveIndicator.textContent = `임시 저장 완료 ${timeStr}`;
+            autoSaveIndicator.classList.add('text-accent');
+            setTimeout(() => {
+              autoSaveIndicator.classList.remove('text-accent');
+            }, 1800);
+          }
+        });
+      }
+
+      // 6. Modal Toggle helper
+      window.togglePublishModal = function(show) {
+        if (publishOverlay) {
+          if (show) {
+            publishOverlay.classList.remove('hidden');
+            publishOverlay.classList.add('flex');
+          } else {
+            publishOverlay.classList.add('hidden');
+            publishOverlay.classList.remove('flex');
+          }
+        }
+      };
+
+      if (publishModalBtn) {
+        publishModalBtn.addEventListener('click', () => togglePublishModal(true));
+      }
+
+      // Global functions for inline demo triggers
+      window.toggleSpeaker = function(elem) {
+        const block = elem.closest('.group\\/block') || elem;
+        const currentType = block.getAttribute('data-block-type');
+        const editable = block.querySelector('.editor-editable-block');
+        const text = editable ? editable.innerText : '';
+
+        if (currentType === 'narration') {
+          // Change into Dialogue (은우 default)
+          block.setAttribute('data-block-type', 'dialogue');
+          block.setAttribute('data-speaker', '은우');
+          block.className = 'group/block relative flex items-start gap-space-md rounded-xl p-2 hover:bg-surface-container-low/30 transition-colors';
+          block.innerHTML = `
+            <div class="shrink-0 pt-0.5">
+              <div class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center font-label-md text-label-md font-bold shadow-xs">은</div>
+            </div>
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-label-sm text-label-sm font-semibold text-primary flex items-center gap-1">
+                  <span>은우</span>
+                  <button type="button" aria-label="화자 변경" onclick="cycleSpeakerName(this)" class="material-symbols-outlined text-[14px] text-muted hover:text-accent">swap_horiz</button>
+                </span>
+                <span class="font-label-sm text-[11px] text-muted opacity-0 group-hover/block:opacity-100 transition-opacity">대사 블록</span>
+              </div>
+              <div class="bg-accent-soft text-ink rounded-2xl rounded-tl-sm px-4 py-3 shadow-xs">
+                <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="대사 입력란" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[30px]">${text}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          // Change into Narration
+          block.setAttribute('data-block-type', 'narration');
+          block.removeAttribute('data-speaker');
+          block.className = 'group/block relative flex flex-col rounded-lg p-2 hover:bg-surface-container-low/40 transition-colors';
+          block.innerHTML = `
+            <div class="flex items-center justify-between opacity-0 group-hover/block:opacity-100 transition-opacity mb-1">
+              <span class="font-label-sm text-label-sm text-muted flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">notes</span> 서술 블록
+              </span>
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="대사 블록으로 전환" onclick="toggleSpeaker(this)" class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-accent-soft text-ink hover:text-accent font-label-sm text-[11px] transition-colors">
+                  대사로 전환 (Tab)
+                </button>
+              </div>
+            </div>
+            <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="서술 입력란" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[48px]">${text}</div>
+          `;
+        }
+        updateFullCharCount();
+      };
+
+      window.cycleSpeakerName = function(buttonElem) {
+        const block = buttonElem.closest('.group\\/block');
+        const currentSpeaker = block.getAttribute('data-speaker');
+        const nextSpeaker = (currentSpeaker === '은우') ? '도현' : '은우';
+        const initial = nextSpeaker.charAt(0);
+        block.setAttribute('data-speaker', nextSpeaker);
+
+        const avatar = block.querySelector('.shrink-0 div');
+        if (avatar) {
+          avatar.textContent = initial;
+          if (nextSpeaker === '은우') {
+            avatar.className = 'w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center font-label-md text-label-md font-bold shadow-xs';
+          } else {
+            avatar.className = 'w-9 h-9 rounded-full bg-surface-container-highest text-ink flex items-center justify-center font-label-md text-label-md font-bold shadow-xs';
+          }
+        }
+
+        const nameSpan = block.querySelector('span.font-semibold');
+        if (nameSpan) {
+          nameSpan.innerHTML = `
+            <span>${nextSpeaker}</span>
+            <button type="button" aria-label="화자 변경" onclick="cycleSpeakerName(this)" class="material-symbols-outlined text-[14px] text-muted hover:text-accent">swap_horiz</button>
+          `;
+        }
+      };
+
+      window.insertDialogueFor = function(speaker) {
+        const list = document.getElementById('editorBlockList');
+        const newBlock = document.createElement('div');
+        const initial = speaker.charAt(0);
+        const isEunwoo = speaker === '은우';
+
+        newBlock.className = 'group/block relative flex items-start gap-space-md rounded-xl p-2 hover:bg-surface-container-low/30 transition-colors animate-in fade-in duration-200';
+        newBlock.setAttribute('data-block-type', 'dialogue');
+        newBlock.setAttribute('data-speaker', speaker);
+        newBlock.innerHTML = `
+          <div class="shrink-0 pt-0.5">
+            <div class="w-9 h-9 rounded-full ${isEunwoo ? 'bg-accent text-on-accent' : 'bg-surface-container-highest text-ink'} flex items-center justify-center font-label-md text-label-md font-bold shadow-xs">${initial}</div>
+          </div>
+          <div class="flex flex-col gap-1 flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm font-semibold text-primary flex items-center gap-1">
+                <span>${speaker}</span>
+                <button type="button" aria-label="화자 변경" onclick="cycleSpeakerName(this)" class="material-symbols-outlined text-[14px] text-muted hover:text-accent">swap_horiz</button>
+              </span>
+              <span class="font-label-sm text-[11px] text-muted opacity-0 group-hover/block:opacity-100 transition-opacity">대사 블록</span>
+            </div>
+            <div class="${isEunwoo ? 'bg-surface-container-high' : 'bg-accent-soft'} text-ink rounded-2xl rounded-tl-sm px-4 py-3 shadow-xs">
+              <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="${speaker} 대사 입력란" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[30px]">“대사를 입력하세요...”</div>
+            </div>
+          </div>
+        `;
+        list.appendChild(newBlock);
+        updateFullCharCount();
+        const editable = newBlock.querySelector('.editor-editable-block');
+        if (editable) editable.focus();
+      };
+
+      window.insertNewBlock = function(type) {
+        if (type === 'dialogue') {
+          insertDialogueFor('은우');
+        } else {
+          const list = document.getElementById('editorBlockList');
+          const newBlock = document.createElement('div');
+          newBlock.className = 'group/block relative flex flex-col rounded-lg p-2 hover:bg-surface-container-low/40 transition-colors animate-in fade-in duration-200';
+          newBlock.setAttribute('data-block-type', 'narration');
+          newBlock.innerHTML = `
+            <div class="flex items-center justify-between opacity-0 group-hover/block:opacity-100 transition-opacity mb-1">
+              <span class="font-label-sm text-label-sm text-muted flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">notes</span> 서술 블록
+              </span>
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="대사 블록으로 전환" onclick="toggleSpeaker(this)" class="px-1.5 py-0.5 rounded bg-surface-container-high hover:bg-accent-soft text-ink hover:text-accent font-label-sm text-[11px] transition-colors">
+                  대사로 전환 (Tab)
+                </button>
+              </div>
+            </div>
+            <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="서술 입력란" class="editor-editable-block font-body-lg text-body-lg text-ink leading-relaxed outline-none min-h-[48px]">새로운 서술 문장을 시작합니다.</div>
+          `;
+          list.appendChild(newBlock);
+          updateFullCharCount();
+          const editable = newBlock.querySelector('.editor-editable-block');
+          if (editable) editable.focus();
+        }
+      };
+
+      // Initial character count
+      updateFullCharCount();
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_6px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-12 py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col md:flex-row items-center gap-space-md text-center md:text-left"><div class="flex items-center gap-space-xs"><span class="font-label-md text-label-md font-bold text-ink">WebSso</span><span class="px-2 py-0.5 rounded-full bg-relay-badge-bg text-relay-badge-ink font-label-sm text-label-sm font-semibold" style="background-color: rgb(203, 230, 255); color: rgb(0, 76, 115);">Pilot</span></div><span class="hidden md:inline text-muted">·</span><p class="font-label-sm text-label-sm text-muted">© 2025 WebSso. All rights reserved. 매일 주어지는 영감으로 빚어내는 문학 공간.</p></div><div class="flex items-center gap-space-lg"><a class="font-label-sm text-label-sm text-muted hover:text-ink transition-colors" data-path="terms" href="#">이용약관</a><a class="font-label-sm text-label-sm text-muted hover:text-ink transition-colors font-medium" data-path="privacy" href="#">개인정보처리방침</a><a class="font-label-sm text-label-sm text-muted hover:text-ink transition-colors" data-path="feedback" href="#">피드백 보내기</a></div></div></footer>
+
+</body></html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>WebSso - 웹쏘 | 오늘의 글감</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- 100% Pretendard CDN Font -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+    * {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;
+    }
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e4e0f7",
+            "paper": "#ffffff",
+            "on-primary-container": "#d6c4ff",
+            "secondary": "#5e5d66",
+            "on-tertiary-container": "#ffbbc0",
+            "surface-tint": "#67529b",
+            "outline-variant": "#cbc4d1",
+            "on-secondary": "#ffffff",
+            "hairline": "#e2e0ea",
+            "inverse-primary": "#d0bcff",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "on-primary-fixed": "#220754",
+            "tertiary-container": "#a02940",
+            "secondary-container": "#e4e1ec",
+            "primary-container": "#5f4a93",
+            "surface-container": "#efebff",
+            "secondary-fixed-dim": "#c7c5d0",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#8a1731",
+            "on-accent": "#ffffff",
+            "on-secondary-fixed-variant": "#46464e",
+            "muted": "#625f72",
+            "on-surface": "#1b1a2a",
+            "on-error": "#ffffff",
+            "surface-dim": "#dbd7ef",
+            "relay-badge-ink": "#5f4a93",
+            "on-background": "#1b1a2a",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e4e0f7",
+            "on-primary-fixed-variant": "#4f3a82",
+            "inverse-surface": "#302f40",
+            "ink": "#1b1a2a",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#fcf8ff",
+            "tertiary": "#7f0e2b",
+            "accent": "#5f4a93",
+            "accent-soft": "#f0edf8",
+            "on-surface-variant": "#494550",
+            "on-secondary-container": "#64636d",
+            "surface": "#f8f9fd",
+            "tertiary-fixed": "#ffdadc",
+            "on-secondary-fixed": "#1b1b22",
+            "error": "#a12a41",
+            "primary-fixed": "#e9ddff",
+            "surface-container-high": "#e9e5fd",
+            "inverse-on-surface": "#f3eeff",
+            "surface-container-low": "#f6f2ff",
+            "on-tertiary-fixed": "#40000f",
+            "secondary-fixed": "#e4e1ec",
+            "relay-badge-bg": "#f0edf8",
+            "primary-fixed-dim": "#d0bcff",
+            "error-container": "#ffdad6",
+            "background": "#fcf8ff",
+            "outline": "#7a7581",
+            "primary": "#47327a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "margin-mobile": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="text-on-surface antialiased bg-white">
+<!-- TOP HEADER NAV (Preserved & Polished) -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#0d111c]/90 md:bg-[#0d111c]/95 backdrop-blur-md border-b border-white/10 transition-colors">
+<div class="h-14 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+<div class="flex items-center gap-6 md:gap-8">
+<a class="flex items-center gap-2.5 group" data-path="today-prompt" href="#">
+<img alt="WebSso Logo" class="h-7 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrBaD5-6COgcEL8bjNDhbmaB8_KRBXzr4K5h7sRsFIPM-Sfz5MzoE9tEShwFhCtsbmzxOeeVQ3VxRq9RikEWxotXC9eGnjcWlgElggWzHxYwjkoOxJi2JFOmgQ5-V_re8aZNZaBl3a2naawC0MU9oq_wQVGf1xapGYvWRgW2cvCnTSx_Vie4BpV1CTbHzZQStXhOCBHn_4-3MOjxOBVZxmAVqh-6JDI5yXerLoJ8YgT1">
+<div class="flex flex-col">
+<span class="text-lg font-black tracking-tight text-white leading-none">WebSso</span>
+<span class="text-[11px] text-gray-400 hidden sm:inline-block leading-tight mt-0.5 font-normal">같은 글감, 다른 이야기</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-6 ml-2" data-active-classes="text-white font-bold">
+<a aria-current="page" class="text-sm font-bold text-white py-1 relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#FFD400]" data-path="today-prompt" href="#">오늘의 글감</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="prompt-archive" href="#">글감 보관함</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="explore" href="#">탐색</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="about" href="#">소개</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center h-8.5 px-3.5 bg-[#FFD400] text-[#111827] text-xs font-bold rounded-lg shadow-sm hover:brightness-105 transition-all gap-1.5" data-path="editor" href="#"><span class="material-symbols-outlined text-base leading-none">edit</span><span>글쓰기</span></a>
+<button aria-label="알림" class="p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-xl leading-none">notifications</span>
+</button>
+<a class="flex items-center ml-1 rounded-full ring-2 ring-sky-500/40 hover:ring-sky-400 transition-all" data-path="profile" href="#">
+<img alt="Profile" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdjfqQL7JGXQ3yKBYpB9RtMUOuFLUDGxBi0IM2Lc09OmH5gd4YYZVlB813BYsC1UX7kBHJnwg0aQKYbPB245rEwH9Jk25HSdXmo1FU93iwLqrjXY4cgC0ua89RtBkrgX8RBK6ComxCtmThy_bgOtWk8S5aUbUbyM10xwEEzBV5Do3FGGEGTxZ1nbDjyDG1ulfDAsGV-twM3vfZj4yCukcrQhWFX2IAxWZcCi3JoF0">
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="w-full pt-14 min-h-screen">
+<!-- 3. IMMERSIVE GITHUB-INSPIRED DARK HERO SECTION -->
+<section class="relative w-full bg-[#0b0f19] text-white border-b border-white/10 overflow-hidden py-28" style="background: radial-gradient(circle at 8% 8%, rgba(255, 255, 255, 0.32) 0%, rgba(137, 255, 242, 0.18) 25%, transparent 50%), radial-gradient(circle at 90% 85%, rgba(122, 211, 200, 0.3) 0%, rgba(255, 42, 133, 0.22) 35%, transparent 70%), rgb(10, 12, 20);">
+<!-- Ambient Glow Blobs -->
+<div class="absolute -top-16 -left-16 w-96 h-96 bg-white/20 rounded-full blur-[90px] pointer-events-none -z-0"></div><div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-[#FF2A85]/20 via-[#7AD3C8]/25 to-transparent blur-[120px] pointer-events-none -z-0"></div>
+<div class="absolute top-1/4 -right-24 w-80 h-80 bg-[#7AD3C8]/20 rounded-full blur-[100px] pointer-events-none -z-0"></div><div class="absolute -bottom-8 -right-8 w-96 h-96 bg-[#FF2A85]/20 rounded-full blur-[100px] pointer-events-none -z-0"></div>
+<div class="max-w-5xl mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center">
+<!-- Live Badge -->
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#FF2A85]/30 backdrop-blur-md shadow-sm mb-8"><span class="w-2 h-2 rounded-full bg-[#FF2A85] animate-pulse"></span><span class="text-xs font-bold text-[#FFD400] tracking-wide uppercase">오늘의 글감 · 2026년 11월 25일 (화)</span><span class="text-white/20">|</span><span class="text-xs text-gray-300 font-medium">관계성 · <span class="text-[#FF2A85] font-semibold">대사 한 줄</span></span></div>
+<!-- Massive Bold Display Hook Headline -->
+<h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight max-w-4xl drop-shadow-sm px-4 md:px-6 mb-10 leading-relaxed">“그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.”</h1>
+<!-- Context & Provocation Subtitle -->
+
+<!-- GitHub-Style Interactive First Line Input + Instant CTA -->
+<div class="w-full max-w-2xl px-2 sm:px-4 mt-10">
+<form class="p-1.5 sm:p-2 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.4)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2" onsubmit="event.preventDefault(); window.location.href='#';">
+<div class="flex items-center flex-1 px-4 py-2 bg-transparent text-left">
+<span class="material-symbols-outlined text-[#FF2A85] text-xl mr-2.5">format_quote</span>
+<input class="w-full bg-transparent text-white placeholder-gray-400 focus:outline-none text-sm md:text-base font-normal border-none p-0 focus:ring-0" id="hero-first-line" placeholder="여기에 당신만의 첫 문장을 적어보세요..." type="text">
+</div>
+<button class="inline-flex items-center justify-center px-6 py-3 bg-[#FFD400] hover:brightness-105 text-[#111827] font-bold text-sm rounded-xl shadow-lg transition-all duration-200 gap-1.5 shrink-0" type="submit"><span>이 글감으로 쓰기</span><span class="material-symbols-outlined text-base leading-none">arrow_forward</span></button>
+</form>
+<!-- Writing Mode & Shortcut Hint Pill -->
+<div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">
+<span class="text-[#7AD3C8]">💡</span>
+<span><strong class="text-white font-semibold">Enter</strong>로 줄바꿈, <strong class="text-white font-semibold">Tab</strong>으로 캐릭터 대사 전환</span>
+</span>
+<span class="hidden sm:inline text-white/20">•</span>
+<span class="text-gray-400 text-xs">3,000자 원고지 집필 모드 지원</span>
+</div>
+</div>
+<!-- GitHub-Style Live Stats Ticker Strip -->
+
+</div>
+</section>
+<!-- 4. CLEAN COMMUNITY FEED FOUNDATION (Original Realistic Web Layout) -->
+<div class="max-w-6xl mx-auto py-12 px-6 md:px-12">
+<!-- Feed Controls Section -->
+<section class="flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-ink">같은 글감, 다른 이야기</h2>
+<p class="text-xs sm:text-sm text-muted mt-1">하나의 문장에서 출발한 42개의 시선이 서로 다른 결로 엮여 있습니다.</p>
+</div>
+<!-- Sort Buttons -->
+<div class="inline-flex p-1 rounded-lg self-start sm:self-auto shadow-sm bg-white border border-gray-200" id="sort-control">
+<button class="sort-btn px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-accent transition-all" data-sort="latest" type="button">
+              최신순
+            </button>
+<button class="sort-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-ink transition-all" data-sort="popular" type="button">
+              좋아요순
+            </button>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+<div class="flex flex-wrap items-center gap-2" id="filter-tabs">
+<button class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-accent text-white shadow-sm transition-all" data-category="all" type="button">
+              전체 <span class="ml-1 opacity-90">42</span>
+</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-xs font-medium text-muted bg-paper shadow-sm hover:text-ink transition-all" data-category="fiction" type="button">
+              창작 <span class="ml-1 text-primary font-medium">28</span>
+</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-xs font-medium text-muted bg-paper shadow-sm hover:text-ink transition-all" data-category="daily" type="button">
+              오늘의 기록 <span class="ml-1 font-medium text-[#FF2A85]">14</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-muted text-xs">
+<span class="material-symbols-outlined text-sm leading-none text-muted">auto_stories</span>
+<span>최신 등록된 이야기 순서로 정렬됨</span>
+</div>
+</div>
+</section>
+<!-- STORY CARDS GRID (3 Columns, Clean realistic layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-8" id="story-grid">
+<!-- CARD 1: 서은우 (창작 + 릴레이 허용) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="fiction" data-date="1" data-likes="24">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 text-primary flex items-center justify-center font-bold text-xs">서</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">서은우</span>
+<span class="text-[11px] text-muted">12분 전</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-[#FF2A85]/10 text-[#FF2A85] text-[11px] font-bold border border-[#FF2A85]/20">창작</span>
+</div>
+<!-- Relay Feature Enabled Pill -->
+<div>
+<a class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-primary text-[11px] font-semibold hover:bg-surface-container transition-colors" data-path="editor-relay" href="#"><span class="material-symbols-outlined text-sm leading-none">cable</span><span>이어 쓰기 허용 · 후속작 환영</span></a>
+</div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                시계탑 아래에서 주운 열쇠는 누구의 것도 아니었다.
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                우리는 열쇠의 주인을 찾는 대신, 이 열쇠로 열 수 있는 상자를 각자 만들어 보기로 했다. 도현은 낡은 나무상자를 가져왔고, 나는 서랍장 구석에 있던 쇠상자를 꺼냈다. 어느 상자에도 열쇠는 맞지 않았지만, 아무도 실망하지 않은 채 조용히 서로의 상자를 마주 보았다.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-[#FF2A85] hover:scale-105 transition-transform" data-liked="true" type="button"><span class="material-symbols-outlined text-base leading-none" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span><span class="like-num font-semibold text-[#FF2A85]">24</span></button>
+<span class="flex items-center gap-1 text-primary font-semibold text-[11px]"><span class="material-symbols-outlined text-sm leading-none">fork_right</span><span>이어 쓴 장면 3</span></span>
+<span class="text-muted text-[11px]">840자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- CARD 2: 민지 (오늘의 기록) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="daily" data-date="2" data-likes="19">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs">
+                  민
+                </div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">민지</span>
+<span class="text-[11px] text-muted">35분 전</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold">
+                오늘의 기록
+              </span>
+</div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                만원 지하철 속 다섯 글자의 안부
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                퇴근길 만원 지하철에서 오랜 친구에게서 온 '밥은 먹었어?'라는 다섯 글자. 아무 말도 덧붙이지 않았지만 그 문자 하나로 하루의 피로가 사르르 녹아내렸다. 굳이 설명하지 않아도 아는 사이라는 건, 서로의 삶에 깊숙이 간섭하지 않으면서도 온기를 건네겠다는 조용한 합의일 것이다.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors" data-liked="false" type="button">
+<span class="material-symbols-outlined text-base leading-none">favorite</span>
+<span class="like-num font-semibold">19</span>
+</button>
+<span class="text-muted text-[11px]">420자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- CARD 3: 익명의 필객 (일반) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="none" data-date="3" data-likes="15">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center font-bold text-xs">
+                  익
+                </div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">익명의 필객</span>
+<span class="text-[11px] text-muted">50분 전</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                약속은 미래를 향해 열려 있다
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                비밀을 지키는 일은 무겁지만, 약속을 지키는 일은 이상하게 사람을 걷게 만든다. 비밀이 과거의 사건을 단단히 묶어두는 빗장이라면, 약속은 내일 또 만나자는 가벼운 손인사처럼 미래를 향해 열려 있기 때문일까.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors" data-liked="false" type="button">
+<span class="material-symbols-outlined text-base leading-none">favorite</span>
+<span class="like-num font-semibold">15</span>
+</button>
+<span class="text-muted text-[11px]">310자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- CARD 4: 달빛서가 (창작 · 릴레이 후속작) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="fiction" data-date="4" data-likes="31">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">
+                  달
+                </div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">달빛서가</span>
+<span class="text-[11px] text-muted">1시간 전</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-[#FF2A85]/10 text-[#FF2A85] text-[11px] font-bold border border-[#FF2A85]/20">창작 · 릴레이</span>
+</div>
+<!-- Parent Link Tag -->
+<div class="p-2 rounded bg-surface-container-low border border-outline-variant/40 flex items-center gap-1.5 text-xs text-muted"><span class="material-symbols-outlined text-sm leading-none text-primary">subdirectory_arrow_right</span><span><strong class="text-ink font-semibold">서은우</strong> 님의 장면에 이은 후속 서사</span></div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                나무상자 안에는 마른 라벤더 꽃잎이 있었다
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                도현이 가져온 나무상자 안에는 마른 라벤더 꽃잎과 날짜가 적히지 않은 편지 한 장이 들어 있었다. '열쇠를 맞추지 못한 날에만 열어볼 것.' 우리는 편지 봉투의 봉인을 뜯지 않은 채 마주 앉아 가만히 귀를 기울였다.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors" data-liked="false" type="button">
+<span class="material-symbols-outlined text-base leading-none">favorite</span>
+<span class="like-num font-semibold">31</span>
+</button>
+<span class="text-muted text-[11px]">1,120자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- CARD 5: 윤슬 (창작) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="fiction" data-date="5" data-likes="42">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 text-primary flex items-center justify-center font-bold text-xs">윤</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">윤슬</span>
+<span class="text-[11px] text-muted">2시간 전</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-[#FF2A85]/10 text-[#FF2A85] text-[11px] font-bold border border-[#FF2A85]/20">창작</span>
+</div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                침묵이라는 얇은 커튼
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                우리의 침묵은 차가운 벽이 아니라 서로를 배려하는 얇은 커튼 같은 것이었다. 바람이 불면 살랑이고 햇살이 비치면 실루엣이 드러나는. 커튼 너머의 상대를 억지로 들추지 않는 것만으로도 충분한 약속이었다.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-[#FF2A85] hover:scale-105 transition-transform" data-liked="true" type="button"><span class="material-symbols-outlined text-base leading-none" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span><span class="like-num font-semibold text-[#FF2A85]">42</span></button>
+<span class="text-muted text-[11px]">650자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- CARD 6: 카페라떼 (오늘의 기록) -->
+<article class="story-card group flex flex-col justify-between bg-paper rounded-xl shadow-[0_2px_12px_rgba(36,35,52,0.04)] border border-hairline/60 hover:shadow-md transition-all duration-200 px-8 py-6" data-cat="daily" data-date="6" data-likes="11">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
+                  카
+                </div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-ink">카페라떼</span>
+<span class="text-[11px] text-muted">3시간 전</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold">
+                오늘의 기록
+              </span>
+</div>
+<div class="flex flex-col gap-1.5 mt-0.5">
+<h3 class="text-sm font-bold text-ink leading-snug group-hover:text-primary transition-colors">
+                매일 아침 바리스타와의 3초
+              </h3>
+<p class="text-xs text-secondary line-clamp-4 leading-relaxed font-normal">
+                매일 아침 같은 카페에서 마주치는 바리스타와의 눈인사. 서로 이름도 모르지만, 내가 시키는 따뜻한 플랫화이트를 묻지 않고 컵을 쥐여주는 그 3초의 약속. 도시에서 찾을 수 있는 가장 무해한 신뢰다.
+              </p>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-muted text-xs">
+<div class="flex items-center gap-3">
+<button class="like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors" data-liked="false" type="button">
+<span class="material-symbols-outlined text-base leading-none">favorite</span>
+<span class="like-num font-semibold">11</span>
+</button>
+<span class="text-muted text-[11px]">290자</span>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+<span>더 읽기</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+</article>
+</section>
+<!-- LOAD MORE BUTTON -->
+<div class="mt-10 flex flex-col items-center justify-center">
+<button class="px-6 py-2.5 rounded-lg bg-white border border-gray-200 text-ink text-xs font-semibold hover:bg-gray-50 transition-colors shadow-sm inline-flex items-center gap-1.5" type="button">
+<span>더 많은 이야기 불러오기</span>
+<span class="material-symbols-outlined text-base leading-none">expand_more</span>
+</button>
+</div>
+<!-- BOTTOM CURATION: 지난 인기 글감 & 창작 안내 배너 -->
+<section class="mt-14 pt-8 border-t border-gray-200">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Previous Prompts Shelf (2 cols) -->
+<div class="lg:col-span-2 bg-paper rounded-xl border border-hairline/70 shadow-sm flex flex-col justify-between py-6 px-8">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">auto_stories</span>
+<h3 class="text-lg font-bold text-ink">지난 인기 글감</h3>
+</div>
+<a class="text-xs text-primary hover:underline font-semibold flex items-center gap-1" data-path="prompt-archive" href="#">
+<span>전체 보관함</span>
+<span class="material-symbols-outlined text-xs leading-none">arrow_forward</span>
+</a>
+</div>
+<p class="text-xs text-muted mt-1">
+                언제든 지나간 글감으로도 나의 새로운 서사를 덧붙여 발행할 수 있습니다.
+              </p>
+<!-- Archive Items -->
+<div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+<a class="group p-3.5 rounded-lg border border-gray-100 hover:border-sky-200 transition-all flex flex-col gap-1.5 bg-white" href="#">
+<span class="text-[11px] text-muted">11월 24일</span>
+<span class="text-xs font-bold text-ink group-hover:text-primary transition-colors line-clamp-1">
+                    자정의 전화벨
+                  </span>
+<span class="text-[11px] text-muted">참여 68편</span>
+</a>
+<a class="group p-3.5 rounded-lg border border-gray-100 hover:border-sky-200 transition-all flex flex-col gap-1.5 bg-white" href="#">
+<span class="text-[11px] text-muted">11월 23일</span>
+<span class="text-xs font-bold text-ink group-hover:text-primary transition-colors line-clamp-1">
+                    잊혀진 정거장
+                  </span>
+<span class="text-[11px] text-muted">참여 53편</span>
+</a>
+<a class="group p-3.5 rounded-lg border border-gray-100 hover:border-sky-200 transition-all flex flex-col gap-1.5 bg-white" href="#">
+<span class="text-[11px] text-muted">11월 22일</span>
+<span class="text-xs font-bold text-ink group-hover:text-primary transition-colors line-clamp-1">
+                    첫눈이 오던 날의 커피
+                  </span>
+<span class="text-[11px] text-muted">참여 74편</span>
+</a>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-muted text-[11px]">
+<span>총 140여 개의 문학적 글감이 아카이빙되어 있습니다.</span>
+<span class="text-primary font-semibold">매일 오전 0시 새로운 글감 오픈</span>
+</div>
+</div>
+<!-- Feature Spotlight Banner (1 col) -->
+<div class="bg-[#0d1c1a] text-white rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden border border-[#268C81]/30 py-6 px-8"><div class="absolute -right-8 -bottom-8 w-36 h-36 bg-[#7AD3C8]/20 rounded-full blur-2xl pointer-events-none"></div><div class="flex flex-col gap-3 relative z-10"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 text-[#89fff2] text-[11px] font-semibold w-max border border-white/10"><span class="material-symbols-outlined text-xs leading-none">rate_review</span>웹소설 집필 기능</span><h3 class="text-lg font-bold leading-snug">대사와 지문 분리,<br>원고지 감성 그대로</h3><p class="text-xs text-gray-300 leading-relaxed font-normal">Enter로 줄바꿈하고, Tab 키 하나로 캐릭터 대사 말풍선으로 변환하세요. 서술과 대사의 흐름을 흐트러뜨리지 않는 가장 편안한 집필 경험을 제공합니다.</p></div><div class="pt-6 relative z-10"><a class="inline-flex items-center justify-center w-full h-10 bg-[#FFD400] text-[#111827] text-xs font-bold rounded-lg shadow-sm hover:brightness-105 transition-colors gap-1.5" data-path="editor" href="#"><span>지금 원고 작성해보기</span><span class="material-symbols-outlined text-sm leading-none">arrow_forward</span></a></div></div>
+</div>
+</section>
+</div>
+</main>
+<!-- FOOTER (Preserved Pilot v0.3) -->
+<footer class="w-full bg-white border-t border-gray-200 py-8">
+<div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="text-sm font-bold text-ink">WebSso</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-surface-container-low text-primary font-semibold">WebSso 공개 파일럿 v0.3</span>
+</div>
+<p class="text-xs text-muted">© 2024 WebSso. All rights reserved. 매일 하나의 글감으로 피어나는 서사.</p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-5 text-xs text-muted">
+<a class="hover:text-ink transition-colors" data-path="terms" href="#">이용약관</a>
+<a class="hover:text-ink transition-colors" data-path="privacy" href="#">개인정보처리방침</a>
+<a class="hover:text-ink transition-colors" data-path="feedback" href="#">피드백 보내기</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Feed Script -->
+<script>
+    (function initWebSso() {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const sortButtons = document.querySelectorAll('.sort-btn');
+      const storyCards = document.querySelectorAll('.story-card');
+      const likeButtons = document.querySelectorAll('.like-btn');
+      const countdownTimer = document.getElementById('countdown-timer');
+
+      // Filter Logic
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => {
+            t.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-medium text-muted bg-paper shadow-sm hover:text-ink transition-all';
+          });
+          tab.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-accent text-white shadow-sm transition-all';
+
+          const category = tab.dataset.category;
+          storyCards.forEach(card => {
+            const cardCat = card.dataset.cat;
+            if (category === 'all') {
+              card.style.display = 'flex';
+            } else if (category === 'fiction') {
+              card.style.display = (cardCat === 'fiction') ? 'flex' : 'none';
+            } else if (category === 'daily') {
+              card.style.display = (cardCat === 'daily') ? 'flex' : 'none';
+            }
+          });
+        });
+      });
+
+      // Sorting Logic
+      sortButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sortButtons.forEach(b => {
+            b.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-ink transition-all';
+          });
+          btn.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-accent transition-all';
+
+          const sortBy = btn.dataset.sort;
+          const grid = document.getElementById('story-grid');
+          const cardsArray = Array.from(storyCards);
+
+          cardsArray.sort((a, b) => {
+            if (sortBy === 'popular') {
+              return parseInt(b.dataset.likes, 10) - parseInt(a.dataset.likes, 10);
+            } else {
+              return parseInt(a.dataset.date, 10) - parseInt(b.dataset.date, 10);
+            }
+          });
+
+          cardsArray.forEach(card => grid.appendChild(card));
+        });
+      });
+
+      // Interactive Like Buttons
+      likeButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isLiked = btn.dataset.liked === 'true';
+          const numSpan = btn.querySelector('.like-num');
+          const iconSpan = btn.querySelector('.material-symbols-outlined');
+          let currentCount = parseInt(numSpan.textContent, 10);
+
+          if (isLiked) {
+            btn.dataset.liked = 'false';
+            btn.className = 'like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors';
+            iconSpan.style.fontVariationSettings = "'FILL' 0";
+            numSpan.textContent = currentCount - 1;
+          } else {
+            btn.dataset.liked = 'true';
+            btn.className = 'like-btn flex items-center gap-1 text-primary hover:scale-105 transition-transform';
+            iconSpan.style.fontVariationSettings = "'FILL' 1";
+            numSpan.textContent = currentCount + 1;
+          }
+        });
+      });
+
+      // Countdown Clock Simulation
+      if (countdownTimer) {
+        let totalSeconds = 6 * 3600 + 16 * 60 + 50;
+        setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            countdownTimer.textContent = `${h}:${m}:${s}`;
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+
+
+
+
+</body></html>

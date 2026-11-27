@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>WebSso - 웹쏘 | 오늘의 글감</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- 100% Pretendard CDN Font -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    * {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;
+    }
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e4e0f7",
+            "paper": "#ffffff",
+            "on-primary-container": "#d6c4ff",
+            "secondary": "#5e5d66",
+            "on-tertiary-container": "#ffbbc0",
+            "surface-tint": "#67529b",
+            "outline-variant": "#cbc4d1",
+            "on-secondary": "#ffffff",
+            "hairline": "#e2e0ea",
+            "inverse-primary": "#d0bcff",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "on-primary-fixed": "#220754",
+            "tertiary-container": "#a02940",
+            "secondary-container": "#e4e1ec",
+            "primary-container": "#5f4a93",
+            "surface-container": "#efebff",
+            "secondary-fixed-dim": "#c7c5d0",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#8a1731",
+            "on-accent": "#ffffff",
+            "on-secondary-fixed-variant": "#46464e",
+            "muted": "#625f72",
+            "on-surface": "#1b1a2a",
+            "on-error": "#ffffff",
+            "surface-dim": "#dbd7ef",
+            "relay-badge-ink": "#5f4a93",
+            "on-background": "#1b1a2a",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e4e0f7",
+            "on-primary-fixed-variant": "#4f3a82",
+            "inverse-surface": "#302f40",
+            "ink": "#1b1a2a",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#fcf8ff",
+            "tertiary": "#7f0e2b",
+            "accent": "#5f4a93",
+            "accent-soft": "#f0edf8",
+            "on-surface-variant": "#494550",
+            "on-secondary-container": "#64636d",
+            "surface": "#f8f9fd",
+            "tertiary-fixed": "#ffdadc",
+            "on-secondary-fixed": "#1b1b22",
+            "error": "#a12a41",
+            "primary-fixed": "#e9ddff",
+            "surface-container-high": "#e9e5fd",
+            "inverse-on-surface": "#f3eeff",
+            "surface-container-low": "#f6f2ff",
+            "on-tertiary-fixed": "#40000f",
+            "secondary-fixed": "#e4e1ec",
+            "relay-badge-bg": "#f0edf8",
+            "primary-fixed-dim": "#d0bcff",
+            "error-container": "#ffdad6",
+            "background": "#fcf8ff",
+            "outline": "#7a7581",
+            "primary": "#47327a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "margin-mobile": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="text-on-surface antialiased bg-white">
+<!-- TOP HEADER NAV (Preserved & Polished) -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#0d111c]/90 md:bg-[#0d111c]/95 backdrop-blur-md border-b border-white/10 transition-colors">
+<div class="h-14 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+<div class="flex items-center gap-6 md:gap-8">
+<a class="flex items-center gap-2.5 group" data-path="today-prompt" href="#">
+<img alt="WebSso Logo" class="h-7 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrBaD5-6COgcEL8bjNDhbmaB8_KRBXzr4K5h7sRsFIPM-Sfz5MzoE9tEShwFhCtsbmzxOeeVQ3VxRq9RikEWxotXC9eGnjcWlgElggWzHxYwjkoOxJi2JFOmgQ5-V_re8aZNZaBl3a2naawC0MU9oq_wQVGf1xapGYvWRgW2cvCnTSx_Vie4BpV1CTbHzZQStXhOCBHn_4-3MOjxOBVZxmAVqh-6JDI5yXerLoJ8YgT1">
+<div class="flex flex-col">
+<span class="text-lg font-black tracking-tight text-white leading-none">WebSso</span>
+<span class="text-[11px] text-gray-400 hidden sm:inline-block leading-tight mt-0.5 font-normal">같은 글감, 다른 이야기</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-6 ml-2" data-active-classes="text-white font-bold">
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="today-prompt" href="#">오늘의 글감</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="prompt-archive" href="#">글감 보관함</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="explore" href="#">탐색</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="about" href="#">소개</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center h-8.5 px-3.5 bg-[#FFD400] text-black hover:brightness-95 text-xs font-bold rounded-lg shadow-sm transition-all gap-1.5" data-path="editor" href="#"><span class="material-symbols-outlined text-base leading-none">edit</span><span>글쓰기</span></a>
+<button aria-label="알림" class="p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-xl leading-none">notifications</span>
+</button>
+<a class="flex items-center ml-1 rounded-full ring-2 border border-gray-200 transition-all" data-path="profile" href="#"><img alt="Profile" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdjfqQL7JGXQ3yKBYpB9RtMUOuFLUDGxBi0IM2Lc09OmH5gd4YYZVlB813BYsC1UX7kBHJnwg0aQKYbPB245rEwH9Jk25HSdXmo1FU93iwLqrjXY4cgC0ua89RtBkrgX8RBK6ComxCtmThy_bgOtWk8S5aUbUbyM10xwEEzBV5Do3FGGEGTxZ1nbDjyDG1ulfDAsGV-twM3vfZj4yCukcrQhWFX2IAxWZcCi3JoF0"></a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="w-full pt-14 min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Background Ambient Glow -->
+<div class="w-full relative overflow-hidden bg-white border-b border-gray-200 py-12 px-6 sm:px-12 md:px-16 lg:px-24"><div class="max-w-6xl mx-auto w-full relative z-10"><div class="flex items-center gap-2 mb-6"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#f4f4f6] text-[#18181b] border border-gray-200 rounded text-label-sm font-label-sm tracking-wide"><span class="material-symbols-outlined text-[14px]">local_library</span> 내 서재</span><span class="text-gray-400 text-label-sm font-label-sm">·</span><span class="text-gray-500 text-label-sm font-label-sm">개인 집필실 및 작품 보관</span></div><div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-4"><div class="flex items-start gap-6"><div class="relative shrink-0"><img class="w-20 h-20 md:w-24 md:h-24 rounded border border-gray-200 object-cover shadow-sm bg-white" data-alt="A clean, minimalist portrait photograph of an author in muted natural daylight, soft studio background with subtle plum and warm grey undertones, contemporary editorial style, quiet contemplative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9oT86YtU5pEsLETU0-pDjsWQTyxjNkP94jAHI1GMebU7T-1bu7LUGFH08M6jXR5-vTkR2G22HS5dMGG_OZ0xbL91vcqnK6NQE2IjTB9x8YytWqR0YVk24_NkKlYlze-omkLKQZeRadeKd-Fm7-a91W_pSnsHzkORe82-GA704P-l4PbrF5AplEzmArcq07y-IXLUz3HTEsSRfQfIU1fmHQ01HqDCaxZ9_OqGUFnw"><div class="absolute -bottom-1 -right-1 bg-[#18181b] text-white w-6 h-6 rounded flex items-center justify-center text-[12px] shadow"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">mobile_arrow_right</span></div></div><div class="flex flex-col gap-2"><div class="flex items-center gap-3"><h1 class="text-headline-md font-headline-md text-[#18181b] tracking-tight font-bold">서은</h1><span class="px-2 py-0.5 bg-[#f4f4f6] border border-gray-200 text-[#18181b] rounded text-label-sm font-label-sm font-medium">기록자</span></div><p class="text-body-md font-body-md text-gray-600 max-w-xl leading-relaxed">밤마다 우주와 침묵에 대한 이야기를 씁니다. 같은 글감에서 출발해 서로 다른 궤적을 그리는 문장들을 모으고 있습니다.</p><div class="flex flex-wrap items-center gap-y-1 gap-x-4 pt-2 text-counter-tabular font-counter-tabular text-gray-500"><div class="flex items-center gap-1.5"><span class="text-gray-500 text-label-sm font-label-sm">저장된 초안</span><span class="text-[#18181b] font-bold text-body-md">3</span></div><span class="text-gray-300 font-light">|</span><div class="flex items-center gap-1.5"><span class="text-gray-500 text-label-sm font-label-sm">발행작</span><span class="text-[#18181b] font-bold text-body-md">8</span></div><span class="text-gray-300 font-light">|</span><div class="flex items-center gap-1.5"><span class="text-gray-500 text-label-sm font-label-sm">누적 공감</span><span class="text-[#18181b] font-bold text-body-md">184</span></div><span class="text-gray-300 font-light">|</span><div class="flex items-center gap-1.5"><span class="text-gray-500 text-label-sm font-label-sm">생성된 릴레이</span><span class="text-[#18181b] font-bold text-body-md">12</span></div></div></div></div><div class="flex items-center gap-2.5 shrink-0"><button class="h-10 px-4 rounded bg-[#f4f4f6] hover:bg-[#ebebee] border border-gray-200 text-[#18181b] text-label-md font-label-md transition-colors flex items-center gap-1.5 font-medium" type="button"><span class="material-symbols-outlined text-[17px]">tune</span><span>프로필 편집</span></button><a class="h-10 px-5 rounded bg-[#FFD400] hover:brightness-95 text-black text-label-md font-label-md transition-all shadow-sm flex items-center gap-1.5 font-bold" data-path="editor" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>새 글 쓰기</span></a></div></div></div></div>
+<!-- Primary Tab Segment Navigation -->
+<div class="w-full bg-white border-b border-gray-200"><div class="max-w-6xl mx-auto px-6 sm:px-12 md:px-16 lg:px-24"><div class="flex items-center gap-2 overflow-x-auto py-2.5" id="tab-group" role="tablist"><button aria-selected="true" class="library-tab active-tab px-4 py-2.5 rounded text-label-md font-label-md transition-all flex items-center gap-2 font-bold shadow-sm bg-[#cbe6ff] text-[#004c73]" id="btn-tab-drafts" onclick="switchLibraryTab('drafts')" role="tab" type="button"><span class="material-symbols-outlined text-[18px]">description</span><span>비공개 초안</span><span class="px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-[#006495] text-white font-bold shadow-sm">3</span></button><button aria-selected="false" class="library-tab px-4 py-2.5 rounded text-label-md font-label-md transition-all flex items-center gap-2 text-gray-600 hover:text-black hover:bg-[#f4f4f6]" id="btn-tab-published" onclick="switchLibraryTab('published')" role="tab" type="button"><span class="material-symbols-outlined text-[18px]">library_books</span><span>발행한 작품</span><span class="px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-[#ebebee] text-gray-700 font-semibold">8</span></button><button aria-selected="false" class="library-tab px-4 py-2.5 rounded text-label-md font-label-md transition-all flex items-center gap-2 text-gray-600 hover:text-black hover:bg-[#f4f4f6]" id="btn-tab-relays" onclick="switchLibraryTab('relays')" role="tab" type="button"><span class="material-symbols-outlined text-[18px]">fork_right</span><span>내가 쓴 릴레이 후속작</span><span class="px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-[#ebebee] text-gray-700 font-semibold">4</span></button><button aria-selected="false" class="library-tab px-4 py-2.5 rounded text-label-md font-label-md transition-all flex items-center gap-2 text-gray-600 hover:text-black hover:bg-[#f4f4f6]" id="btn-tab-likes" onclick="switchLibraryTab('likes')" role="tab" type="button"><span class="material-symbols-outlined text-[18px]">favorite</span><span>좋아요한 글</span><span class="px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-[#ebebee] text-gray-700 font-semibold">15</span></button></div></div></div>
+<!-- Content Space -->
+<div class="w-full py-10 px-6 sm:px-12 md:px-16 lg:px-24">
+<div class="max-w-6xl mx-auto">
+<!-- TAB 1: DRAFTS PANEL -->
+<section class="flex flex-col gap-6" id="panel-drafts" role="tabpanel"><div class="flex items-center justify-between p-4 bg-white border border-gray-200 rounded shadow-sm"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[#18181b] text-[20px]">save_as</span><p class="text-body-md font-body-md text-gray-800">현재 브라우저에 임시 저장된 초안입니다. 언제든 이어서 작성하고 공개할 수 있습니다.</p></div><span class="hidden sm:inline-flex text-label-sm font-counter-tabular text-gray-500 font-medium">동기화: 활성화됨</span></div><div class="flex flex-col gap-4"><article class="bg-white border border-gray-200 rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-6"><div class="flex flex-col gap-3 min-w-0 max-w-2xl"><div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm"><span class="px-2 py-0.5 rounded bg-[#FF2A85]/10 border border-[#FF2A85]/30 text-[#FF2A85] font-bold">창작 예정</span><span class="text-gray-400">글감:</span><span class="text-[#18181b] font-medium truncate max-w-md">“그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.”</span></div><div><h2 class="text-headline-md font-headline-md text-[#18181b] hover:text-black font-bold transition-colors cursor-pointer">성운의 가장자리에서 보낸 마지막 전파</h2><p class="text-body-md font-body-md text-gray-600 line-clamp-1 mt-1 font-manuscript-serif">수신기는 이미 세 번째 주기를 돌고 있었지만 여전히 회신음은 잡히지 않았다. 창밖의 푸른 성운은 소리 없는 소용돌이를...</p></div><div class="flex items-center gap-4 text-counter-tabular font-counter-tabular text-gray-500"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">draw</span><span>1,420 / 3,000자</span><div class="w-16 h-1.5 bg-[#ebebee] rounded-full overflow-hidden ml-1"><div class="h-full bg-[#006495] rounded-full shadow-sm" style="width: 47%;"></div></div></div><span>·</span><span class="text-[#18181b] font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FF2A85] animate-pulse"></span> 10분 전 자동 저장 완료</span></div></div><div class="flex items-center gap-2 self-end md:self-center shrink-0"><button class="h-9 px-3.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-100 text-label-md font-label-md transition-colors flex items-center gap-1" onclick="confirmDeleteDraft(this)" title="초안 삭제" type="button"><span class="material-symbols-outlined text-[17px]">delete_outline</span><span>삭제</span></button><a class="h-10 px-5 rounded bg-[#FFD400] hover:brightness-95 text-black text-label-md font-label-md transition-all shadow-sm flex items-center gap-1.5 font-bold" data-path="editor" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>새 글 쓰기</span></a></div></article><article class="bg-white border border-gray-200 rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-6"><div class="flex flex-col gap-3 min-w-0 max-w-2xl"><div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm"><span class="px-2 py-0.5 rounded bg-[#f4f4f6] border border-gray-200 text-[#18181b] font-semibold">오늘의 기록 예정</span><span class="text-gray-400">글감:</span><span class="text-[#18181b] font-medium truncate max-w-md">“문을 닫는 소리가 유난히 크게 울렸던 방”</span></div><div><h2 class="text-headline-md font-headline-md text-[#18181b] hover:text-black font-bold transition-colors cursor-pointer">침묵의 방음재</h2><p class="text-body-md font-body-md text-gray-600 line-clamp-1 mt-1 font-manuscript-serif">오후 네 시의 거실은 아무런 소음도 허락하지 않는다. 낡은 원룸 문고리가 철컥 내려앉는 순간 비로소 나만의 고립이 시작되었다.</p></div><div class="flex items-center gap-4 text-counter-tabular font-counter-tabular text-gray-500"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">draw</span><span>850 / 3,000자</span><div class="w-16 h-1.5 bg-[#ebebee] rounded-full overflow-hidden ml-1"><div class="h-full bg-[#006495] rounded-full shadow-sm" style="width: 28%;"></div></div></div><span>·</span><span>어제 23:14 저장됨</span></div></div><div class="flex items-center gap-2 self-end md:self-center shrink-0"><button class="h-9 px-3.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-100 text-label-md font-label-md transition-colors flex items-center gap-1" onclick="confirmDeleteDraft(this)" title="초안 삭제" type="button"><span class="material-symbols-outlined text-[17px]">delete_outline</span><span>삭제</span></button><a class="h-10 px-5 rounded bg-[#FFD400] hover:brightness-95 text-black text-label-md font-label-md transition-all shadow-sm flex items-center gap-1.5 font-bold" data-path="editor" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>새 글 쓰기</span></a></div></article><article class="bg-white border border-gray-200 rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-6"><div class="flex flex-col gap-3 min-w-0 max-w-2xl"><div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm"><span class="px-2 py-0.5 rounded bg-[#f4f4f6] border border-gray-200 text-[#18181b] font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">fork_right</span> 릴레이 후속 초안</span><span class="text-gray-400">원작:</span><span class="text-[#18181b] font-medium underline underline-offset-4 decoration-gray-300 hover:text-black cursor-pointer">‘유실된 궤도에서의 밀약’</span></div><div><h2 class="text-headline-md font-headline-md text-[#18181b] hover:text-black font-bold transition-colors cursor-pointer">분기 4-B: 관제탑의 침묵을 깨고</h2><p class="text-body-md font-body-md text-gray-600 line-clamp-1 mt-1 font-manuscript-serif">선원들이 잠든 사이 기체는 항로를 벗어나고 있었다. 내가 남긴 서약서는 중앙 컴퓨터에 기록되지 않은 채...</p></div><div class="flex items-center gap-4 text-counter-tabular font-counter-tabular text-gray-500"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">draw</span><span>620 / 3,000자</span><div class="w-16 h-1.5 bg-[#ebebee] rounded-full overflow-hidden ml-1"><div class="h-full bg-[#006495] rounded-full shadow-sm" style="width: 20%;"></div></div></div><span>·</span><span>3일 전 저장됨</span></div></div><div class="flex items-center gap-2 self-end md:self-center shrink-0"><button class="h-9 px-3.5 rounded text-gray-500 hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-100 text-label-md font-label-md transition-colors flex items-center gap-1" onclick="confirmDeleteDraft(this)" title="초안 삭제" type="button"><span class="material-symbols-outlined text-[17px]">delete_outline</span><span>삭제</span></button><a class="h-10 px-5 rounded bg-[#FFD400] hover:brightness-95 text-black text-label-md font-label-md transition-all shadow-sm flex items-center gap-1.5 font-bold" data-path="editor" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>새 글 쓰기</span></a></div></article></div></section>
+<!-- TAB 2: PUBLISHED STORIES PANEL -->
+<section class="hidden flex-col gap-6" id="panel-published" role="tabpanel">
+<!-- Filter & Sorting Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2">
+<!-- Category Filter Tags -->
+<div class="flex items-center gap-2">
+<button class="pub-filter-btn px-3.5 py-1.5 rounded text-label-sm font-label-sm bg-[#006495] text-white transition-colors" onclick="filterPublished('all', this)" type="button">
+              전체 (8)
+            </button>
+<button class="pub-filter-btn px-3.5 py-1.5 rounded text-label-sm font-label-sm bg-surface-container text-muted hover:text-ink transition-colors" onclick="filterPublished('fiction', this)" type="button">
+              창작 (5)
+            </button>
+<button class="pub-filter-btn px-3.5 py-1.5 rounded text-label-sm font-label-sm bg-surface-container text-muted hover:text-ink transition-colors" onclick="filterPublished('daily', this)" type="button">
+              오늘의 기록 (3)
+            </button>
+</div>
+<!-- Sort Segment -->
+<div class="flex items-center gap-1 text-label-sm font-label-sm text-muted">
+<button class="px-2.5 py-1 text-ink font-semibold" type="button">최신순</button>
+<span>·</span>
+<button class="px-2.5 py-1 text-muted hover:text-ink transition-colors" type="button">좋아요순</button>
+<span>·</span>
+<button class="px-2.5 py-1 text-muted hover:text-ink transition-colors" type="button">릴레이 많은 순</button>
+</div>
+</div>
+<!-- Published Cards Stack -->
+<div class="flex flex-col gap-4" id="published-list">
+<!-- Published Item 1: Active Relay Hub -->
+<article class="pub-card bg-paper rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col justify-between gap-5" data-category="fiction">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-semibold">창작</span>
+<span class="text-muted">글감:</span>
+<span class="text-ink font-medium">“그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.”</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-ink cursor-pointer hover:text-primary transition-colors">
+                  유실된 궤도에서의 밀약
+                </h3>
+<p class="text-body-md font-body-md text-muted line-clamp-2 font-manuscript-serif">
+                  우리는 서로의 산소 잔량을 묻지 않기로 합의했다. 헬멧 너머로 희미하게 비치는 동공만이 아직 살아있는 생명의 마지막 신호였다. 성운에서 불어오는 전자기 폭풍이 창을 두드릴 때마다 나는 그 약속을...
+                </p>
+</div>
+<!-- Date Badge -->
+<div class="text-right shrink-0 text-counter-tabular font-counter-tabular text-muted text-label-sm">
+                발행일 2026.11.25
+              </div>
+</div>
+<!-- Bottom Row: Engagement & Status & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t-0">
+<div class="flex items-center flex-wrap gap-4 text-counter-tabular font-counter-tabular text-muted">
+<!-- Relay Status Pill -->
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#cbe6ff] text-[#004c73] font-semibold text-label-sm">
+<span class="material-symbols-outlined text-[15px]">fork_right</span>
+                  릴레이 허용 중 · 3개 분기 발생
+                </span>
+<div class="flex items-center gap-1 hover:text-accent cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>28</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>412</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+<span>9</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+                  릴레이 설정
+                </button>
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+                  수정/관리
+                </button>
+<a class="h-8 px-3.5 rounded bg-[#006495] text-white hover:bg-[#004c73] text-label-sm font-label-sm transition-colors flex items-center gap-1" href="#">
+<span>원문 보기</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Published Item 2: Daily Life Story -->
+<article class="pub-card bg-paper rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col justify-between gap-5" data-category="daily">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">오늘의 기록</span>
+<span class="text-muted">글감:</span>
+<span class="text-ink font-medium">“그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.”</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-ink cursor-pointer hover:text-primary transition-colors">
+                  우산 하나를 버리고 오던 버스정류장
+                </h3>
+<p class="text-body-md font-body-md text-muted line-clamp-2 font-manuscript-serif">
+                  비에 젖은 우산살이 부러져 더는 제구실을 못 하게 된 저녁이었다. 우리는 묵묵히 편의점 차양 아래 서서 젖어가는 운동화 코끝만 바라보았다. 앞으로는 각자의 비를 맞더라도 서로에게 전화하기로 했다.
+                </p>
+</div>
+<!-- Date Badge -->
+<div class="text-right shrink-0 text-counter-tabular font-counter-tabular text-muted text-label-sm">
+                발행일 2026.11.24
+              </div>
+</div>
+<!-- Bottom Row: Engagement & Status & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3">
+<div class="flex items-center flex-wrap gap-4 text-counter-tabular font-counter-tabular text-muted">
+<div class="flex items-center gap-1 hover:text-accent cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>42</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>530</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+<span>14</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+                  수정/관리
+                </button>
+<a class="h-8 px-3.5 rounded bg-[#006495] text-white hover:bg-[#004c73] text-label-sm font-label-sm transition-colors flex items-center gap-1" href="#">
+<span>원문 보기</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Published Item 3: Closed Relay Fiction -->
+<article class="pub-card bg-paper rounded p-6 shadow-sm hover:shadow transition-shadow flex flex-col justify-between gap-5" data-category="fiction">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center flex-wrap gap-2 text-label-sm font-label-sm">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-semibold">창작</span>
+<span class="text-muted">글감:</span>
+<span class="text-ink font-medium">“아무도 기억하지 못하는 약속의 장소”</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-ink cursor-pointer hover:text-primary transition-colors">
+                  소멸하는 별빛을 헤아리는 밤
+                </h3>
+<p class="text-body-md font-body-md text-muted line-clamp-2 font-manuscript-serif">
+                  지도 위에서 지워진 정거장은 더 이상 기차가 서지 않았다. 녹슨 벤치 위로 마른 솔잎이 흩날렸고, 나는 오래된 시계태엽을 감으며 누군가의 발자국 소리가 들리기를 조용히 기다렸다.
+                </p>
+</div>
+<!-- Date Badge -->
+<div class="text-right shrink-0 text-counter-tabular font-counter-tabular text-muted text-label-sm">
+                발행일 2026.11.20
+              </div>
+</div>
+<!-- Bottom Row: Engagement & Status & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3">
+<div class="flex items-center flex-wrap gap-4 text-counter-tabular font-counter-tabular text-muted">
+<!-- Relay Status Pill -->
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-muted text-label-sm">
+<span class="material-symbols-outlined text-[15px]">block</span>
+                  릴레이 비허용 단독작
+                </span>
+<div class="flex items-center gap-1 hover:text-accent cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>19</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>280</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+<span>3</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm transition-colors" type="button">
+                  수정/관리
+                </button>
+<a class="h-8 px-3.5 rounded bg-[#006495] text-white hover:bg-[#004c73] text-label-sm font-label-sm transition-colors flex items-center gap-1" href="#">
+<span>원문 보기</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- TAB 3: RELAY FORKS BY USER -->
+<section class="hidden flex-col gap-6" id="panel-relays" role="tabpanel">
+<div class="p-6 bg-paper rounded shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#cbe6ff] text-[#004c73] font-semibold text-label-sm">릴레이 후속작 4편</span>
+<span class="text-body-md font-body-md text-ink">타인의 작품에 덧붙여 새로운 갈래를 개척한 기록입니다.</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+<div class="p-4 bg-surface rounded flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-accent">원작: ‘침묵의 정거장’ (작가 린)</span>
+<h4 class="text-body-lg font-headline-md font-bold text-ink">분기 2: 떠나지 못한 마지막 화물칸</h4>
+<p class="text-body-md font-body-md text-muted line-clamp-2 font-manuscript-serif">
+                차장은 표를 확인하지 않았다. 그가 건넨 것은 소금에 절인 낡은 편지 봉투였다.
+              </p>
+<div class="flex items-center justify-between text-counter-tabular font-counter-tabular text-muted text-label-sm pt-2">
+<span>공감 18 · 후속작 2개</span>
+<span class="text-accent font-medium">연결됨</span>
+</div>
+</div>
+<div class="p-4 bg-surface rounded flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-accent">원작: ‘태양풍이 멎을 때’ (작가 도윤)</span>
+<h4 class="text-body-lg font-headline-md font-bold text-ink">분기 1-A: 온실의 마지막 유칼립투스</h4>
+<p class="text-body-md font-body-md text-muted line-clamp-2 font-manuscript-serif">
+                녹색 잎사귀가 마르는 속도는 우주선 엔진이 냉각되는 속도보다 빨랐다.
+              </p>
+<div class="flex items-center justify-between text-counter-tabular font-counter-tabular text-muted text-label-sm pt-2">
+<span>공감 31 · 후속작 1개</span>
+<span class="text-accent font-medium">연결됨</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 4: LIKED STORIES -->
+<section class="hidden flex-col gap-6" id="panel-likes" role="tabpanel">
+<div class="p-6 bg-paper rounded shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md text-ink">보관된 마음에 드는 글 (15)</h3>
+<span class="text-label-sm font-label-sm text-muted">최근 담은 순</span>
+</div>
+<div class="divide-y divide-hairline">
+<div class="py-4 flex items-center justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-muted">작가 한결 · 창작</span>
+<h4 class="text-body-lg font-body-lg font-semibold text-ink hover:text-accent cursor-pointer">우리는 어쩌자고 같은 별을 보며 웃었을까</h4>
+<p class="text-body-md font-body-md text-muted truncate max-w-xl">기억의 지층을 파고들다 보면 늘 그 골목 어귀의 가로등 아래에 닿는다.</p>
+</div>
+<button class="p-2 text-[#FF2A85] hover:opacity-80 transition-opacity" title="좋아요 취소" type="button"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span></button>
+</div>
+<div class="py-4 flex items-center justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-muted">작가 미명 · 오늘의 기록</span>
+<h4 class="text-body-lg font-body-lg font-semibold text-ink hover:text-accent cursor-pointer">식어버린 보리차를 마시는 새벽의 안도</h4>
+<p class="text-body-md font-body-md text-muted truncate max-w-xl">냉장고를 열면 희미한 모터 소리만이 깨어있는 방. 그 서늘한 기운이 좋다.</p>
+</div>
+<button class="p-2 text-[#FF2A85] hover:opacity-80 transition-opacity" title="좋아요 취소" type="button"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom System Notice & Convenience Bar -->
+<footer class="mt-12 border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-6 p-6 bg-white rounded shadow-sm"><div class="flex items-center gap-3.5"><div class="w-10 h-10 rounded border border-gray-200 flex items-center justify-center text-[#18181b] shrink-0 bg-white"><span class="material-symbols-outlined text-[20px]">cloud_sync</span></div><div class="flex flex-col"><span class="text-label-md font-label-md text-[#18181b] font-bold">로컬 세이프가드 시스템 (IndexedDB)</span><p class="text-body-md font-body-md text-gray-600 text-label-sm">비공개 초안은 기기 브라우저에 안전하게 보관됩니다. 기기 변경 전 공개를 완료하거나 백업해 두세요.</p></div></div><a class="shrink-0 h-11 px-5 rounded bg-[#FFD400] text-black hover:brightness-95 text-label-md font-label-md font-bold transition-all flex items-center gap-2 group shadow-sm" data-path="today-prompt" href="#"><span>오늘의 새 글감으로 집필 시작</span><span class="material-symbols-outlined text-[17px] group-hover:translate-x-1 transition-transform">arrow_forward</span></a></footer>
+</div>
+</div>
+</div>
+<script>
+  function switchLibraryTab(tabName) {
+    // Tab Panels
+    const panels = {
+      drafts: document.getElementById('panel-drafts'),
+      published: document.getElementById('panel-published'),
+      relays: document.getElementById('panel-relays'),
+      likes: document.getElementById('panel-likes')
+    };
+
+    // Tab Buttons
+    const buttons = {
+      drafts: document.getElementById('btn-tab-drafts'),
+      published: document.getElementById('btn-tab-published'),
+      relays: document.getElementById('btn-tab-relays'),
+      likes: document.getElementById('btn-tab-likes')
+    };
+
+    // Hide all panels & reset tab button styles
+    Object.keys(panels).forEach(key => {
+      if (panels[key]) {
+        panels[key].classList.add('hidden');
+        panels[key].classList.remove('flex');
+      }
+      if (buttons[key]) {
+        buttons[key].setAttribute('aria-selected', 'false');
+        buttons[key].className = 'library-tab px-4 py-3 rounded text-label-md font-label-md transition-all flex items-center gap-2 text-muted hover:text-ink hover:bg-surface-container-low';
+        const badge = buttons[key].querySelector('span:last-child');
+        if (badge) {
+          badge.className = 'px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-surface-container text-muted';
+        }
+      }
+    });
+
+    // Activate selected panel & button
+    if (panels[tabName]) {
+      panels[tabName].classList.remove('hidden');
+      panels[tabName].classList.add('flex');
+    }
+    if (buttons[tabName]) {
+      buttons[tabName].setAttribute('aria-selected', 'true');
+      buttons[tabName].className = 'library-tab active-tab px-4 py-3 rounded text-label-md font-label-md transition-all flex items-center gap-2 text-primary font-bold bg-accent-soft';
+      const badge = buttons[tabName].querySelector('span:last-child');
+      if (badge) {
+        badge.className = 'px-1.5 py-0.2 rounded-full text-label-sm font-counter-tabular bg-primary text-on-primary';
+      }
+    }
+  }
+
+  function filterPublished(category, btn) {
+    const buttons = document.querySelectorAll('.pub-filter-btn');
+    buttons.forEach(b => {
+      b.className = 'pub-filter-btn px-3.5 py-1.5 rounded text-label-sm font-label-sm bg-surface-container text-muted hover:text-ink transition-colors';
+    });
+    btn.className = 'pub-filter-btn px-3.5 py-1.5 rounded text-label-sm font-label-sm bg-accent text-on-accent transition-colors';
+
+    const cards = document.querySelectorAll('.pub-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function confirmDeleteDraft(buttonElement) {
+    if (confirm('이 초안을 삭제하시겠습니까? 로컬에 보관된 임시 작성 내용은 복구할 수 없습니다.')) {
+      const card = buttonElement.closest('article');
+      if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(-6px)';
+        card.style.transition = 'all 0.25s ease';
+        setTimeout(() => {
+          card.remove();
+          // Update draft count badge
+          const draftBadge = document.querySelector('#btn-tab-drafts span:last-child');
+          if (draftBadge) {
+            let count = parseInt(draftBadge.textContent, 10);
+            if (!isNaN(count) && count > 0) {
+              draftBadge.textContent = count - 1;
+            }
+          }
+        }, 250);
+      }
+    }
+  }
+</script></main>
+<!-- FOOTER (Preserved Pilot v0.3) -->
+<footer class="w-full bg-white border-t border-gray-200 py-8">
+<div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="text-sm font-bold text-ink">WebSso</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-[#f4f4f6] border border-gray-200 text-gray-700 font-semibold">WebSso 공개 파일럿 v0.3</span>
+</div>
+<p class="text-xs text-muted">© 2024 WebSso. All rights reserved. 매일 하나의 글감으로 피어나는 서사.</p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-5 text-xs text-muted">
+<a class="hover:text-ink transition-colors" data-path="terms" href="#">이용약관</a>
+<a class="hover:text-ink transition-colors" data-path="privacy" href="#">개인정보처리방침</a>
+<a class="hover:text-ink transition-colors" data-path="feedback" href="#">피드백 보내기</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Feed Script -->
+<script>
+    (function initWebSso() {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const sortButtons = document.querySelectorAll('.sort-btn');
+      const storyCards = document.querySelectorAll('.story-card');
+      const likeButtons = document.querySelectorAll('.like-btn');
+      const countdownTimer = document.getElementById('countdown-timer');
+
+      // Filter Logic
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => {
+            t.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-medium text-muted bg-paper shadow-sm hover:text-ink transition-all';
+          });
+          tab.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-accent text-white shadow-sm transition-all';
+
+          const category = tab.dataset.category;
+          storyCards.forEach(card => {
+            const cardCat = card.dataset.cat;
+            if (category === 'all') {
+              card.style.display = 'flex';
+            } else if (category === 'fiction') {
+              card.style.display = (cardCat === 'fiction') ? 'flex' : 'none';
+            } else if (category === 'daily') {
+              card.style.display = (cardCat === 'daily') ? 'flex' : 'none';
+            }
+          });
+        });
+      });
+
+      // Sorting Logic
+      sortButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sortButtons.forEach(b => {
+            b.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-ink transition-all';
+          });
+          btn.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-accent transition-all';
+
+          const sortBy = btn.dataset.sort;
+          const grid = document.getElementById('story-grid');
+          const cardsArray = Array.from(storyCards);
+
+          cardsArray.sort((a, b) => {
+            if (sortBy === 'popular') {
+              return parseInt(b.dataset.likes, 10) - parseInt(a.dataset.likes, 10);
+            } else {
+              return parseInt(a.dataset.date, 10) - parseInt(b.dataset.date, 10);
+            }
+          });
+
+          cardsArray.forEach(card => grid.appendChild(card));
+        });
+      });
+
+      // Interactive Like Buttons
+      likeButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isLiked = btn.dataset.liked === 'true';
+          const numSpan = btn.querySelector('.like-num');
+          const iconSpan = btn.querySelector('.material-symbols-outlined');
+          let currentCount = parseInt(numSpan.textContent, 10);
+
+          if (isLiked) {
+            btn.dataset.liked = 'false';
+            btn.className = 'like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors';
+            iconSpan.style.fontVariationSettings = "'FILL' 0";
+            numSpan.textContent = currentCount - 1;
+          } else {
+            btn.dataset.liked = 'true';
+            btn.className = 'like-btn flex items-center gap-1 text-primary hover:scale-105 transition-transform';
+            iconSpan.style.fontVariationSettings = "'FILL' 1";
+            numSpan.textContent = currentCount + 1;
+          }
+        });
+      });
+
+      // Countdown Clock Simulation
+      if (countdownTimer) {
+        let totalSeconds = 6 * 3600 + 16 * 60 + 50;
+        setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            countdownTimer.textContent = `${h}:${m}:${s}`;
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+
+
+</body></html>

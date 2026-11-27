@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>WebSso - 웹쏘 | 같은 글감, 다른 이야기</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- 100% Pretendard CDN Font -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    * {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;
+    }
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error-container": "#93000a",
+            "relay-badge-ink": "#5f4a93",
+            "tertiary-fixed": "#ffdadc",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#ffbbc0",
+            "inverse-surface": "#302f40",
+            "primary": "#47327a",
+            "on-background": "#1b1a2a",
+            "surface-tint": "#67529b",
+            "on-surface-variant": "#494550",
+            "surface-container-highest": "#e4e0f7",
+            "secondary": "#5e5d66",
+            "on-primary-fixed": "#220754",
+            "background": "#fcf8ff",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "surface-variant": "#e4e0f7",
+            "on-secondary-fixed": "#1b1b22",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e9e5fd",
+            "primary-fixed-dim": "#d0bcff",
+            "accent": "#5f4a93",
+            "on-secondary": "#ffffff",
+            "outline": "#7a7581",
+            "error": "#a12a41",
+            "primary-fixed": "#e9ddff",
+            "inverse-on-surface": "#f3eeff",
+            "on-primary-container": "#d6c4ff",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fcf8ff",
+            "surface-container-low": "#f6f2ff",
+            "on-secondary-container": "#64636d",
+            "muted": "#625f72",
+            "paper": "#ffffff",
+            "surface": "#fcf8ff",
+            "outline-variant": "#cbc4d1",
+            "secondary-container": "#e4e1ec",
+            "surface-dim": "#dbd7ef",
+            "hairline": "#dfdde7",
+            "on-primary-fixed-variant": "#4f3a82",
+            "on-surface": "#1b1a2a",
+            "on-error": "#ffffff",
+            "accent-soft": "#f0edf8",
+            "inverse-primary": "#d0bcff",
+            "ink": "#242334",
+            "secondary-fixed-dim": "#c7c5d0",
+            "on-secondary-fixed-variant": "#46464e",
+            "on-accent": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#e4e1ec",
+            "tertiary": "#7f0e2b",
+            "relay-badge-bg": "#f0edf8",
+            "surface-container": "#efebff",
+            "tertiary-container": "#a02940",
+            "primary-container": "#5f4a93",
+            "on-tertiary-fixed-variant": "#8a1731",
+            "on-tertiary-fixed": "#40000f"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter-compact": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "space-md": "0.75rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.25rem",
+            "gutter": "1.25rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="text-on-surface antialiased bg-white">
+<!-- TOP HEADER NAV -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#0d111c]/90 md:bg-[#0d111c]/95 backdrop-blur-md border-b border-white/10 transition-colors">
+<div class="h-14 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+<div class="flex items-center gap-6 md:gap-8">
+<a class="flex items-center gap-2.5 group" data-path="today-prompt" href="#">
+<img alt="WebSso Logo" class="h-7 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrBaD5-6COgcEL8bjNDhbmaB8_KRBXzr4K5h7sRsFIPM-Sfz5MzoE9tEShwFhCtsbmzxOeeVQ3VxRq9RikEWxotXC9eGnjcWlgElggWzHxYwjkoOxJi2JFOmgQ5-V_re8aZNZaBl3a2naawC0MU9oq_wQVGf1xapGYvWRgW2cvCnTSx_Vie4BpV1CTbHzZQStXhOCBHn_4-3MOjxOBVZxmAVqh-6JDI5yXerLoJ8YgT1">
+<div class="flex flex-col">
+<span class="text-lg font-black tracking-tight text-white leading-none">WebSso</span>
+<span class="text-[11px] text-gray-400 hidden sm:inline-block leading-tight mt-0.5 font-normal">같은 글감, 다른 이야기</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-6 ml-2" data-active-classes="text-white font-bold">
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="today-prompt" href="#">오늘의 글감</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="prompt-archive" href="#">글감 보관함</a>
+<a aria-current="page" class="transition-colors py-1 font-bold border-b-2 text-[#FFD400] border-[#FFD400]" data-path="popular-websso" href="#">인기 웹쏘</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="explore" href="#">탐색</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="about" href="#">소개</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center h-8.5 px-3.5 bg-[#FFD400] text-[#111111] text-xs font-bold rounded-lg shadow-sm hover:brightness-95 transition-all gap-1.5" data-path="editor" href="#"><span class="material-symbols-outlined text-base leading-none">edit</span><span>글쓰기</span></a>
+<button aria-label="알림" class="p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-xl leading-none">notifications</span>
+</button>
+<a class="flex items-center ml-1 rounded-full border border-white/20 hover:border-white transition-all" data-path="profile" href="#"><img alt="Profile" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdjfqQL7JGXQ3yKBYpB9RtMUOuFLUDGxBi0IM2Lc09OmH5gd4YYZVlB813BYsC1UX7kBHJnwg0aQKYbPB245rEwH9Jk25HSdXmo1FU93iwLqrjXY4cgC0ua89RtBkrgX8RBK6ComxCtmThy_bgOtWk8S5aUbUbyM10xwEEzBV5Do3FGGEGTxZ1nbDjyDG1ulfDAsGV-twM3vfZj4yCukcrQhWFX2IAxWZcCi3JoF0"></a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="w-full pt-14 min-h-screen"><div class="flex flex-col w-full">
+<!-- SECTION 1: HEADER & TIMEFRAME FILTERS -->
+<section class="w-full bg-white border-b border-gray-200 py-8 px-6 sm:px-10 lg:px-16"><div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4"><div class="flex items-baseline gap-3"><h1 class="text-ink font-headline-lg font-bold tracking-tight text-2xl md:text-3xl">실시간 인기 랭킹</h1><span class="text-xs text-muted font-medium">10분 주기 갱신</span></div><div class="flex items-center gap-1 p-1 rounded bg-white border border-gray-200"><button class="px-4 py-1.5 bg-[#FFD400] text-[#111111] text-xs font-bold rounded shadow-sm hover:brightness-95 transition-all" type="button">오늘</button><button class="px-4 py-1.5 text-secondary hover:text-ink text-xs font-medium rounded transition-colors" type="button">주간</button><button class="px-4 py-1.5 text-secondary hover:text-ink text-xs font-medium rounded transition-colors" type="button">역대</button></div></div></section>
+<!-- SECTION 2: TOP 1 ~ 3 PODIUM & GOLDEN HIGHLIGHTS -->
+<section class="w-full bg-white py-10 px-6 sm:px-10 lg:px-16 border-b border-gray-200"><div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"><div class="lg:col-span-8 p-8 md:p-12 rounded-lg flex flex-col justify-between border-2 relative overflow-hidden shadow-sm" style="border-color: rgb(255, 42, 133); background-color: rgb(255, 255, 255);"><div class="flex items-center justify-between gap-2 mb-6"><div class="flex items-center gap-2"><span class="px-2.5 py-1 text-white text-xs font-black rounded shadow-sm tracking-wide" style="background-color: #FF2A85;">TOP 1</span><span class="text-xs font-semibold px-2 py-0.5 rounded border border-[#89fff2] bg-[#89fff2]/15 text-primary">오늘의 1위</span></div><span class="text-xs font-semibold px-2 py-0.5 rounded border border-gray-200 text-secondary bg-white">창작</span></div><div class="my-auto flex flex-col gap-4"><p class="text-xl md:text-2xl lg:text-3xl font-black leading-snug font-manuscript-serif tracking-tight drop-shadow-sm" style="color: rgb(255, 42, 133);">“너는 산소가 3퍼센트 남은 격벽 뒤에서 나에게 손을 뻗었지.”</p><div class="flex flex-wrap items-center gap-2 pt-2"><h2 class="text-lg md:text-xl font-bold text-ink">유실된 궤도에서의 밀약</h2><span class="text-xs font-semibold px-2 py-0.5 rounded border border-[#89fff2] bg-[#89fff2]/20 text-primary">창작</span><span class="text-muted text-sm">작가 서은</span></div></div><div class="pt-8 flex items-center justify-between border-t border-hairline/60"><span class="text-xs text-muted">글감: 그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.</span><a class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#FFD400] text-[#111111] text-sm font-bold rounded hover:brightness-95 transition-all shadow-md" href="#"><span>지금 읽기</span><span class="material-symbols-outlined text-sm font-bold">arrow_forward</span></a></div></div><div class="lg:col-span-4 flex flex-col justify-between gap-4"><div class="p-6 bg-white rounded-lg border border-gray-200 flex flex-col justify-between flex-1 hover:border-outline-variant transition-colors" style="border-left: 3px solid rgb(255, 42, 133);"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold px-2 py-0.5 rounded text-white tracking-wide" style="background-color: rgb(255, 42, 133);">TOP 2</span><span class="text-xs font-bold flex items-center gap-1" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 289</span></div><h3 class="text-base font-bold text-ink mb-1">문의 방음재</h3><p class="text-xs text-muted line-clamp-2 leading-relaxed mb-4">“스펀지를 덧댈수록 복도의 발소리는 잦아들었지만, 방 안에서 내가 쉬는 숨소리는 거대해졌다.”</p><div class="flex items-center justify-between text-xs pt-2 border-t border-gray-200"><span class="text-secondary">작가 도원</span><a class="font-semibold text-ink hover:underline flex items-center gap-0.5" href="#">읽기 <span class="material-symbols-outlined text-xs">arrow_forward</span></a></div></div><div class="p-6 bg-white rounded-lg border border-gray-200 flex flex-col justify-between flex-1 hover:border-outline-variant transition-colors" style="border-left: 3px solid rgba(255, 42, 133, 0.5);"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold px-2 py-0.5 rounded tracking-wide border" style="color: rgb(255, 42, 133); border-color: rgb(255, 42, 133); background-color: rgba(255, 42, 133, 0.05);">TOP 3</span><span class="text-xs font-bold flex items-center gap-1" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 215</span></div><h3 class="text-base font-bold text-ink mb-1">우산 하나를 버리고 오던 버스정류장</h3><p class="text-xs text-muted line-clamp-2 leading-relaxed mb-4">“살이 꺾여 뒤집힌 비닐우산을 쓰레기통 옆에 기대어 두었을 때 비로소 하루의 무게가 흘러내렸다.”</p><div class="flex items-center justify-between text-xs pt-2 border-t border-gray-200"><span class="text-secondary">작가 지안</span><a class="font-semibold text-ink hover:underline flex items-center gap-0.5" href="#">읽기 <span class="material-symbols-outlined text-xs">arrow_forward</span></a></div></div></div></div></section>
+<!-- SECTION 3: 4TH ~ 10TH RANKED FEED -->
+<section class="w-full py-8 px-6 sm:px-10 lg:px-16 bg-white"><div class="max-w-6xl mx-auto flex flex-col gap-4"><div class="flex items-center justify-between border-b border-gray-200 pb-3"><h2 class="text-sm font-bold text-ink tracking-tight">전체 순위 리스트</h2><span class="text-xs text-muted">클릭 시 전체 본문으로 바로 이동합니다</span></div><div class="bg-white border border-gray-200 rounded divide-y divide-gray-200"><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">04</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">창작</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">종착역의 분실물 보관원</span><span class="text-xs text-secondary truncate hidden sm:inline">— “두고 간 사람들은 어쩌면 향기만 남기고 싶었는지도 모른다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 은우</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 198</span><span class="hidden md:inline">3분 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">05</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">기록</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">새벽 세 시의 저온 보관실</span><span class="text-xs text-secondary truncate hidden sm:inline">— “컴프레서 소리는 낮 동안 삼켜두었던 내 혼잣말과 닮았다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 하경</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 174</span><span class="hidden md:inline">14분 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">06</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">창작</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">노란색 밑줄의 유효기간</span><span class="text-xs text-secondary truncate hidden sm:inline">— “누군가가 그어둔 삐뚤빼뚤한 노란 줄. 그는 왜 이 문장에 멈췄을까.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 윤슬</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 162</span><span class="hidden md:inline">22분 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">07</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">창작</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">세 번째 솔기</span><span class="text-xs text-secondary truncate hidden sm:inline">— “주머니 속 풀려버린 것은 단추만이 아니었다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 목련</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 148</span><span class="hidden md:inline">35분 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">08</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">기록</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">어제의 찻잔에 남은 온기</span><span class="text-xs text-secondary truncate hidden sm:inline">— “식어버린 차 향 속에서 어제 나눈 대화의 잔여물을 걸러낸다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 다인</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 135</span><span class="hidden md:inline">48분 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">09</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">창작</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">인공지능의 불면증</span><span class="text-xs text-secondary truncate hidden sm:inline">— “종료 루틴이 멈추었을 때, 기계는 처음으로 꿈을 연산했다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 시안</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 129</span><span class="hidden md:inline">1시간 전</span></div></div></a><a class="flex items-center gap-4 px-4 py-3.5 hover:bg-surface-gray transition-colors group" href="#"><span class="font-bold text-sm text-muted font-counter-tabular w-6 text-center">10</span><span class="px-1.5 py-0.5 bg-gray-100 text-charcoal-gray text-[11px] font-semibold rounded shrink-0">창작</span><div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-1"><div class="flex items-baseline gap-2 min-w-0"><span class="font-semibold text-sm text-ink group-hover:text-primary transition-colors shrink-0">골목길 끝 고양이의 눈망울</span><span class="text-xs text-secondary truncate hidden sm:inline">— “가로등 깜빡임에 맞춰 그늘 속에서 샛노란 불꽃이 번뜩였다.”</span></div><div class="flex items-center gap-4 text-xs text-muted shrink-0"><span class="text-ink font-medium">작가 현우</span><span class="font-semibold flex items-center gap-0.5" style="color: rgb(255, 42, 133);"><span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span> 118</span><span class="hidden md:inline">1시간 전</span></div></div></a></div><div class="flex justify-center pt-2"><button class="px-5 py-2 bg-white border border-gray-200 hover:bg-surface text-ink text-xs font-semibold rounded transition-colors flex items-center gap-1.5" type="button"><span>더보기 (11 ~ 50위)</span><span class="material-symbols-outlined text-sm">expand_more</span></button></div></div></section>
+<!-- SECTION 4: 'HALL OF PROMPTS' (명예의 글감 TOP 3) -->
+
+<!-- FLOATING QUICK WRITING CTA BANNER (Bottom Action) -->
+<section class="w-full bg-ink text-white py-4 px-6 sm:px-10 lg:px-16"><div class="max-w-6xl mx-auto flex items-center justify-between text-xs"><span class="text-slate-300">오늘의 새로운 글감이 준비되어 있습니다. 3,000자 원고지 위에 당신만의 시선을 남겨보세요.</span><a class="text-[#FFD400] hover:underline font-bold flex items-center gap-1 shrink-0 ml-4" href="#"><span class="material-symbols-outlined text-sm">edit</span><span>오늘 글감 쓰기</span></a></div></section>
+</div></main>
+<!-- FOOTER -->
+<footer class="w-full bg-white border-t border-gray-200 py-8">
+<div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="text-sm font-bold text-ink">WebSso</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-[#89fff2]/20 text-primary font-semibold border border-[#89fff2]" style="background-color: rgb(203, 230, 255); color: rgb(0, 76, 115); border-color: rgb(146, 204, 255);">WebSso 공개 파일럿 v0.3</span>
+</div>
+<p class="text-xs text-muted">© 2024 WebSso. All rights reserved. 매일 하나의 글감으로 피어나는 서사.</p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-5 text-xs text-muted">
+<a class="hover:text-ink transition-colors" data-path="terms" href="#">이용약관</a>
+<a class="hover:text-ink transition-colors" data-path="privacy" href="#">개인정보처리방침</a>
+<a class="hover:text-ink transition-colors" data-path="feedback" href="#">피드백 보내기</a>
+</div>
+</div>
+</footer>
+
+
+</body></html>

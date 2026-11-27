@@ -1,0 +1,39 @@
+const resources = new Set(['library', 'session', 'signup', 'login', 'logout', 'posts', 'popular', 'likes', 'liked']);
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const resource = url.searchParams.get('resource');
+    const reply = (error, status) => Response.json({ error }, {
+      status, headers: { 'cache-control': 'private, no-store' },
+    });
+    if (!resources.has(resource)) return reply('NOT_FOUND', 404);
+    if (request.method !== 'GET' && request.method !== 'POST') return reply('METHOD_NOT_ALLOWED', 405);
+    if (request.method === 'POST' && (request.headers.get('origin') !== url.origin
+      || request.headers.get('x-websso-request') !== '1')) return reply('FORBIDDEN', 403);
+
+    const worker = process.env.WEBSSO_WORKER_URL;
+    const secret = process.env.API_PROXY_SECRET;
+    if (!worker || !secret) return reply('SERVICE_UNAVAILABLE', 503);
+
+    const headers = new Headers({
+      'x-websso-proxy': secret,
+      'x-websso-client': request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || 'unknown',
+    });
+    for (const name of ['cookie', 'content-type', 'x-websso-request']) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+    try {
+      const body = request.method === 'POST' ? await request.arrayBuffer() : undefined;
+      if (body && body.byteLength > (resource === 'posts' ? 128 * 1024 : 4096)) {
+        return reply('INVALID_INPUT', 400);
+      }
+      return await fetch(new URL(`/api/v1/${resource}`, worker), {
+        method: request.method, headers, body, redirect: 'error',
+      });
+    } catch {
+      return reply('SERVICE_UNAVAILABLE', 503);
+    }
+  },
+};

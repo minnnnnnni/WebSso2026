@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>WebSso - 웹쏘 | 오늘의 글감</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- 100% Pretendard CDN Font -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    * {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;
+    }
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e4e0f7",
+            "paper": "#ffffff",
+            "on-primary-container": "#d6c4ff",
+            "secondary": "#5e5d66",
+            "on-tertiary-container": "#ffbbc0",
+            "surface-tint": "#67529b",
+            "outline-variant": "#cbc4d1",
+            "on-secondary": "#ffffff",
+            "hairline": "#e2e0ea",
+            "inverse-primary": "#d0bcff",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "on-primary-fixed": "#220754",
+            "tertiary-container": "#a02940",
+            "secondary-container": "#e4e1ec",
+            "primary-container": "#5f4a93",
+            "surface-container": "#efebff",
+            "secondary-fixed-dim": "#c7c5d0",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#8a1731",
+            "on-accent": "#ffffff",
+            "on-secondary-fixed-variant": "#46464e",
+            "muted": "#625f72",
+            "on-surface": "#1b1a2a",
+            "on-error": "#ffffff",
+            "surface-dim": "#dbd7ef",
+            "relay-badge-ink": "#5f4a93",
+            "on-background": "#1b1a2a",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e4e0f7",
+            "on-primary-fixed-variant": "#4f3a82",
+            "inverse-surface": "#302f40",
+            "ink": "#1b1a2a",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#fcf8ff",
+            "tertiary": "#7f0e2b",
+            "accent": "#5f4a93",
+            "accent-soft": "#f0edf8",
+            "on-surface-variant": "#494550",
+            "on-secondary-container": "#64636d",
+            "surface": "#f8f9fd",
+            "tertiary-fixed": "#ffdadc",
+            "on-secondary-fixed": "#1b1b22",
+            "error": "#a12a41",
+            "primary-fixed": "#e9ddff",
+            "surface-container-high": "#e9e5fd",
+            "inverse-on-surface": "#f3eeff",
+            "surface-container-low": "#f6f2ff",
+            "on-tertiary-fixed": "#40000f",
+            "secondary-fixed": "#e4e1ec",
+            "relay-badge-bg": "#f0edf8",
+            "primary-fixed-dim": "#d0bcff",
+            "error-container": "#ffdad6",
+            "background": "#fcf8ff",
+            "outline": "#7a7581",
+            "primary": "#47327a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "margin-mobile": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="text-on-surface antialiased bg-white">
+<!-- TOP HEADER NAV (Preserved & Polished) -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#0d111c]/90 md:bg-[#0d111c]/95 backdrop-blur-md border-b border-white/10 transition-colors">
+<div class="h-14 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+<div class="flex items-center gap-6 md:gap-8">
+<a class="flex items-center gap-2.5 group" data-path="today-prompt" href="#">
+<img alt="WebSso Logo" class="h-7 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrBaD5-6COgcEL8bjNDhbmaB8_KRBXzr4K5h7sRsFIPM-Sfz5MzoE9tEShwFhCtsbmzxOeeVQ3VxRq9RikEWxotXC9eGnjcWlgElggWzHxYwjkoOxJi2JFOmgQ5-V_re8aZNZaBl3a2naawC0MU9oq_wQVGf1xapGYvWRgW2cvCnTSx_Vie4BpV1CTbHzZQStXhOCBHn_4-3MOjxOBVZxmAVqh-6JDI5yXerLoJ8YgT1">
+<div class="flex flex-col">
+<span class="text-lg font-black tracking-tight text-white leading-none">WebSso</span>
+<span class="text-[11px] text-gray-400 hidden sm:inline-block leading-tight mt-0.5 font-normal">같은 글감, 다른 이야기</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-6 ml-2" data-active-classes="text-white font-bold">
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="today-prompt" href="#">오늘의 글감</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="prompt-archive" href="#">글감 보관함</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="explore" href="#">탐색</a>
+<a class="text-sm font-medium text-gray-300 hover:text-white transition-colors py-1" data-path="about" href="#">소개</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center h-8.5 px-3.5 text-xs font-bold rounded-lg shadow-sm hover:brightness-105 transition-all gap-1.5" data-path="editor" href="#" style="background: rgb(255, 212, 0); color: rgb(17, 24, 39);"><span class="material-symbols-outlined text-base leading-none">edit</span><span>글쓰기</span></a>
+<button aria-label="알림" class="p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-xl leading-none">notifications</span>
+</button>
+<a class="flex items-center ml-1 rounded-full ring-2 ring-gray-600 hover:ring-gray-400 transition-all" data-path="profile" href="#"><img alt="Profile" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdjfqQL7JGXQ3yKBYpB9RtMUOuFLUDGxBi0IM2Lc09OmH5gd4YYZVlB813BYsC1UX7kBHJnwg0aQKYbPB245rEwH9Jk25HSdXmo1FU93iwLqrjXY4cgC0ua89RtBkrgX8RBK6ComxCtmThy_bgOtWk8S5aUbUbyM10xwEEzBV5Do3FGGEGTxZ1nbDjyDG1ulfDAsGV-twM3vfZj4yCukcrQhWFX2IAxWZcCi3JoF0"></a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="w-full pt-14 min-h-screen"><div class="flex flex-col w-full">
+<!-- Minimal Narrative Header Bar -->
+<section class="w-full py-6 px-4 md:px-8 bg-white">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-2 min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-gray-100 text-gray-800 font-label-sm text-label-sm border border-gray-200">2026.11.25 오늘의 글감</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-accent text-on-accent font-label-sm text-label-sm" style="background-color: rgb(255, 42, 133); color: rgb(255, 255, 255); font-weight: 700;">
+            창작
+          </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-muted" style="color: rgb(255, 42, 133); font-weight: 600;">
+<span class="material-symbols-outlined text-[14px]">alt_route</span>
+            릴레이 허용됨
+          </span>
+</div>
+<p class="font-prompt-display text-prompt-display text-ink truncate">
+          “그날 이후, 우리는 비밀을 지키는 대신 약속을 나누었다.”
+        </p>
+</div>
+<a class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-paper text-primary hover:bg-surface-container transition-colors rounded-sm font-label-md text-label-md shadow-sm shrink-0 self-start md:self-auto" data-path="editor" href="#" style="background: rgb(255, 212, 0); color: rgb(17, 24, 39); font-weight: 700; border: 1px solid rgb(255, 212, 0);">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>이 글감으로 새 글 쓰기</span>
+</a>
+</div>
+</section>
+<!-- Manuscript Reading Viewport -->
+<article class="w-full py-10 md:py-16 px-4 md:px-8">
+<div class="max-w-3xl mx-auto flex flex-col">
+<!-- Title & Editorial Metadata Header -->
+<header class="flex flex-col gap-6 pb-8">
+<div class="flex flex-col gap-3">
+<span class="font-label-sm text-label-sm text-muted tracking-wider uppercase">Relay Chapter 01 · Original</span>
+<h1 class="font-headline-lg text-headline-lg text-ink font-bold tracking-tight">
+            유실된 궤도에서의 밀약
+          </h1>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 px-4 py-3 rounded-sm bg-white border-b">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-[#006a63] text-white flex items-center justify-center font-label-md text-label-md font-bold">서</div>
+<div class="flex items-center gap-2 font-label-md text-label-md">
+<span class="text-ink font-semibold">서은</span>
+<span class="text-muted">·</span>
+<span class="text-muted">2시간 전</span>
+<span class="text-muted">·</span>
+<span class="font-counter-tabular text-counter-tabular text-muted">1,420자</span>
+</div>
+</div>
+<!-- Reader Typography Preferences -->
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 text-label-sm font-label-sm rounded-sm bg-paper text-ink shadow-sm hover:bg-surface-variant transition-colors" id="font-serif-toggle" title="명조/고딕 전환" type="button">
+              명조체
+            </button>
+<div class="flex items-center bg-paper rounded-sm shadow-sm p-0.5">
+<button class="w-7 h-6 flex items-center justify-center text-muted hover:text-ink text-label-sm font-label-sm" id="font-decrease" type="button">
+                A-
+              </button>
+<span class="w-px h-3 bg-hairline"></span>
+<button class="w-7 h-6 flex items-center justify-center text-muted hover:text-ink text-label-sm font-label-sm" id="font-increase" type="button">
+                A+
+              </button>
+</div>
+<button class="p-1.5 text-muted hover:text-ink rounded-sm hover:bg-paper transition-colors" title="신고" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Literary Narrative Body (Clean Editorial Spacing) -->
+<div class="flex flex-col gap-6 py-6 font-body-lg text-body-lg text-ink font-sans transition-all duration-150" id="prose-content">
+<!-- Prose Segment 1 -->
+<p class="leading-relaxed">
+          대기권 밖으로 빠져나가는 신호음은 3초마다 끊겼다. 엔진의 고유 주파수가 멎고 나자 함선 안에는 잔류 산소 펌프의 규칙적인 숨소리만이 남았다. 계기판의 푸른 잔광이 창유리에 반사되어, 그녀의 차가운 눈동자에 별의 궤적처럼 맺혔다.
+        </p>
+<!-- Prose Segment 2 -->
+<p class="leading-relaxed">
+          우리가 규약 제4조를 어긴 것은 호기심 때문이 아니었다. 단지 남겨진 기록이 침묵보다 가혹하다는 것을 먼저 깨달았을 뿐이다. 밀봉된 검은 실린더를 가운데 두고, 두 사람의 시선이 수평선처럼 마주쳤다.
+        </p>
+<!-- Character Dialogue Block: 윤 -->
+<div class="flex items-start gap-3 my-2 pl-1"><div class="flex flex-col items-center shrink-0"><div class="w-7 h-7 rounded-sm bg-gray-200 text-gray-800 flex items-center justify-center text-label-sm font-label-sm font-semibold">윤</div></div><div class="flex flex-col gap-1 max-w-xl"><span class="font-label-sm text-label-sm text-muted">윤</span><div class="bg-gray-100 border border-gray-200 px-4 py-3 rounded-sm font-body-md text-body-md text-ink">“도착할 때까지 봉인은 풀지 않기로 했잖아. 그 규정을 잊은 건 아니겠지?”</div></div></div>
+<!-- Prose Segment 3 -->
+<p class="leading-relaxed">
+          그녀는 장갑을 벗지 않은 손으로 실린더의 표면을 쓸어내렸다. 미세한 정전기가 손끝을 타고 올랐다. 거짓말을 덮기 위한 거짓말은 이미 궤도를 벗어난 지 오래였다.
+        </p>
+<!-- Character Dialogue Block: 서은 -->
+<div class="flex items-start gap-3 my-2 pl-1"><div class="flex flex-col items-center shrink-0"><div class="w-7 h-7 rounded-sm bg-[#006a63] text-white flex items-center justify-center text-label-sm font-label-sm font-semibold">서</div></div><div class="flex flex-col gap-1 max-w-xl"><span class="font-label-sm text-label-sm text-muted">서은</span><div class="bg-[#ebf6f2] border border-[#bcc9c6]/40 text-ink px-4 py-3 rounded-sm font-body-md text-body-md">“비밀로 묻어두면 아무것도 바뀌지 않아. 침묵을 지키는 대신, 살아남아 전하겠다는 약속을 하자.”</div></div></div>
+<!-- Prose Segment 4 -->
+<p class="leading-relaxed">
+          윤은 대답하지 않았다. 다만 조종간 우측의 수동 비상 레버에서 천천히 손을 뗐다. 암흑 물질이 소행성대의 균열을 메우며 다가오고 있었고, 두 사람에겐 돌아갈 모항도, 기록을 검열할 관제탑도 더 이상 존재하지 않았다.
+        </p>
+<p class="leading-relaxed">
+          카운트다운이 0을 가리킨 순간, 기압 밸브가 열리는 날카로운 쇳소리와 함께 실린더의 내부 코드가 깜빡이기 시작했다.
+        </p>
+</div>
+<!-- Action & Interaction Bar -->
+<footer class="pt-8 pb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<!-- Interactive Like Button -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-surface-container hover:bg-surface-variant transition-colors text-ink font-label-md text-label-md" data-liked="false" id="post-like-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" style="color: rgb(255, 42, 133); font-variation-settings: &quot;FILL&quot; 1;">favorite</span>
+<span>좋아요</span>
+<span class="font-counter-tabular text-counter-tabular font-bold" id="post-like-count" style="color: rgb(255, 42, 133);">28</span>
+</button>
+<!-- Share Button -->
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low hover:bg-surface-container transition-colors text-muted hover:text-ink font-label-md text-label-md" id="share-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>공유</span>
+</button>
+</div>
+<!-- Primary Action: Branch Relay Writer -->
+<a class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md font-semibold shadow-sm" data-path="editor" href="#" style="background: rgb(255, 212, 0); color: rgb(17, 24, 39); font-weight: 700; box-shadow: rgba(255, 212, 0, 0.35) 0px 2px 8px;">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+<span>이어서 쓰기 (새 분기 작성)</span>
+</a>
+</footer>
+</div>
+</article>
+<!-- Relay Writing Branch Flow Section -->
+<section class="w-full py-12 px-4 md:px-8 bg-white border-t">
+<div class="max-w-4xl mx-auto flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+<div class="flex items-baseline gap-2">
+<h2 class="font-headline-md text-headline-md text-ink font-bold">
+            이 이야기에서 이어지는 후속 장면
+          </h2>
+<span class="font-counter-tabular text-counter-tabular font-bold text-accent" style="color: rgb(255, 42, 133);">3편</span>
+</div>
+<p class="font-label-sm text-label-sm text-muted">
+          원작자가 릴레이를 허용한 작품입니다. 분기점을 선택해 감상하세요.
+        </p>
+</div>
+<!-- Relay Branch Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="bg-white p-5 rounded-sm flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow" style="border: 1px solid rgb(229, 231, 235);"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="inline-flex items-center px-2 py-0.5 rounded-sm font-label-sm text-label-sm font-bold bg-gray-100 text-gray-700 border border-gray-200">분기 A</span><span class="font-counter-tabular text-counter-tabular text-muted">1시간 전</span></div><h3 class="font-label-lg text-label-lg font-bold text-ink">문을 닫는 소리</h3><p class="font-body-md text-body-md text-muted line-clamp-3 leading-relaxed">기압 밸브가 열리며 뿜어져 나온 것은 정보가 아니었다. 짙은 회백색 증기 사이로 나타난 것은 이미 30년 전에 폐기된...</p></div><div class="flex items-center justify-between pt-4 mt-4 bg-white border-t border-gray-100"><div class="flex items-center gap-1.5 font-label-sm text-label-sm text-muted"><span class="text-ink font-semibold">민우</span><span>·</span><span class="material-symbols-outlined text-[13px]" style="color: rgb(255, 42, 133);">favorite</span><span class="font-counter-tabular text-counter-tabular">12</span></div><a class="px-2.5 py-1 rounded-sm bg-gray-100 hover:bg-gray-200 text-ink transition-colors font-label-sm text-label-sm font-semibold" href="#">읽기</a></div></div><div class="bg-white p-5 rounded-sm flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow" style="border: 1px solid rgb(229, 231, 235);"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="inline-flex items-center px-2 py-0.5 rounded-sm font-label-sm text-label-sm font-bold bg-gray-100 text-gray-700 border border-gray-200">분기 B</span><span class="font-counter-tabular text-counter-tabular text-muted">40분 전</span></div><h3 class="font-label-lg text-label-lg font-bold text-ink">약속의 대가</h3><p class="font-body-md text-body-md text-muted line-clamp-3 leading-relaxed">윤은 레버 대신 서은의 손목을 잡았다. 서은의 눈동자에 드리운 낯선 동요를 그는 놓치지 않았다. “약속이라니, 누구와 한...</p></div><div class="flex items-center justify-between pt-4 mt-4 bg-white border-t border-gray-100"><div class="flex items-center gap-1.5 font-label-sm text-label-sm text-muted"><span class="text-ink font-semibold">아린</span><span>·</span><span class="material-symbols-outlined text-[13px]" style="color: rgb(255, 42, 133);">favorite</span><span class="font-counter-tabular text-counter-tabular">8</span></div><a class="px-2.5 py-1 rounded-sm bg-gray-100 hover:bg-gray-200 text-ink transition-colors font-label-sm text-label-sm font-semibold" href="#">읽기</a></div></div><div class="p-5 rounded-sm flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow" style="border-width: 3px 1px 1px; border-style: solid; border-color: rgb(38, 140, 129) rgb(122, 211, 200) rgb(122, 211, 200); background-color: rgba(137, 255, 242, 0.08);"><div class="flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="inline-flex items-center px-2 py-0.5 rounded-sm font-label-sm text-label-sm font-bold bg-[#e0ebe7] text-[#006a63] border border-[#61d9cd]">분기 C (최신)</span><span class="font-counter-tabular text-counter-tabular text-muted">방금 전</span></div><h3 class="font-label-lg text-label-lg font-bold text-ink">남겨진 궤도</h3><p class="font-body-md text-body-md text-muted line-clamp-3 leading-relaxed">코드가 모두 해독되었을 때 함선의 메인 스피커에서 익숙한 목소리가 흘러나왔다. 죽은 줄로만 알았던 대장의 음성이었다.</p></div><div class="flex items-center justify-between pt-4 mt-4 border-t border-[#61d9cd]/30"><div class="flex items-center gap-1.5 font-label-sm text-label-sm text-muted"><span class="text-ink font-semibold">현</span><span>·</span><span class="material-symbols-outlined text-[13px]" style="color: rgb(255, 42, 133);">favorite</span><span class="font-counter-tabular text-counter-tabular">15</span></div><a class="px-2.5 py-1 rounded-sm bg-[#006a63] hover:bg-[#00504a] text-white transition-colors font-label-sm text-label-sm font-semibold" href="#">읽기</a></div></div></div>
+<!-- Add Branch Action Card -->
+<a class="w-full py-4 px-6 rounded-sm bg-paper hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 text-primary font-label-md text-label-md font-semibold shadow-sm" data-path="editor" href="#" style="background: rgb(255, 212, 0); color: rgb(17, 24, 39); font-weight: 700; border: 1px solid rgb(255, 212, 0);">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>이 시점에서 갈라지는 새로운 후속 장면 쓰기</span>
+</a>
+</div>
+</section>
+<!-- Same Prompt Recommendations Section -->
+<section class="w-full py-12 px-4 md:px-8 bg-paper border-t">
+<div class="max-w-4xl mx-auto flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-ink font-bold">
+          ‘그날 이후...’ 글감의 다른 시선
+        </h2>
+<a class="font-label-sm text-label-sm text-muted hover:text-ink transition-colors flex items-center gap-1" data-path="today-prompt" href="#">
+<span>글감 피드 전체보기</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Other Work 1 -->
+<a class="p-5 rounded-sm hover:bg-surface-container transition-colors flex flex-col justify-between gap-3 group bg-white" href="#" style="border: 1px solid #e5e7eb;">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-muted">
+<span>오늘의 기록</span>
+<span>·</span>
+<span>지안</span>
+</div>
+<h3 class="font-label-lg text-label-lg font-bold text-ink group-hover:text-primary transition-colors">
+              우산 하나를 버리고 오던 버스정류장
+            </h3>
+<p class="font-body-md text-body-md text-muted line-clamp-2 leading-relaxed">
+              비밀은 누설되는 순간 힘을 잃지만, 약속은 지켜지지 않을 때조차 사람의 마음 한편을 붙잡아 둔다.
+            </p>
+</div>
+<div class="flex items-center gap-3 font-counter-tabular text-counter-tabular text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span>
+<span>42</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">chat_bubble</span>
+<span>6</span>
+</span>
+</div>
+</a>
+<!-- Other Work 2 -->
+<a class="p-5 rounded-sm hover:bg-surface-container transition-colors flex flex-col justify-between gap-3 group bg-white" href="#" style="border: 1px solid #e5e7eb;">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-muted">
+<span>창작</span>
+<span>·</span>
+<span>도원</span>
+</div>
+<h3 class="font-label-lg text-label-lg font-bold text-ink group-hover:text-primary transition-colors">
+              망각의 정원사
+            </h3>
+<p class="font-body-md text-body-md text-muted line-clamp-2 leading-relaxed">
+              우리는 성벽 아래에 약속의 씨앗을 묻었다. 그 꽃이 피어날 때쯤이면 서로의 이름을 잊어도 좋다고 말하면서.
+            </p>
+</div>
+<div class="flex items-center gap-3 font-counter-tabular text-counter-tabular text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">favorite</span>
+<span>31</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">alt_route</span>
+<span>5</span>
+</span>
+</div>
+</a>
+</div>
+<!-- Back to List Navigation -->
+<div class="pt-6 flex justify-center">
+<a class="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-surface-container text-ink hover:bg-surface-variant transition-colors font-label-md text-label-md font-semibold" data-path="today-prompt" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>오늘의 글감 목록으로 돌아가기</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function initPostDetail() {
+    // Like button toggle
+    const likeBtn = document.getElementById('post-like-btn');
+    const likeCount = document.getElementById('post-like-count');
+    if (likeBtn && likeCount) {
+      likeBtn.addEventListener('click', () => {
+        const isLiked = likeBtn.dataset.liked === 'true';
+        let count = parseInt(likeCount.textContent, 10);
+        const icon = likeBtn.querySelector('.material-symbols-outlined');
+
+        if (isLiked) {
+          likeBtn.dataset.liked = 'false';
+          likeBtn.classList.remove('bg-accent', 'text-on-accent');
+          likeBtn.classList.add('bg-surface-container', 'text-ink');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          likeCount.textContent = count - 1;
+        } else {
+          likeBtn.dataset.liked = 'true';
+          likeBtn.classList.remove('bg-surface-container', 'text-ink');
+          likeBtn.classList.add('bg-accent', 'text-on-accent');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          likeCount.textContent = count + 1;
+        }
+      });
+    }
+
+    // Font size controls
+    const prose = document.getElementById('prose-content');
+    const btnInc = document.getElementById('font-increase');
+    const btnDec = document.getElementById('font-decrease');
+    const serifToggle = document.getElementById('font-serif-toggle');
+    let currentSizePx = 17;
+
+    if (btnInc && prose) {
+      btnInc.addEventListener('click', () => {
+        if (currentSizePx < 22) {
+          currentSizePx += 1;
+          prose.style.fontSize = currentSizePx + 'px';
+          prose.style.lineHeight = (currentSizePx * 1.8) + 'px';
+        }
+      });
+    }
+
+    if (btnDec && prose) {
+      btnDec.addEventListener('click', () => {
+        if (currentSizePx > 14) {
+          currentSizePx -= 1;
+          prose.style.fontSize = currentSizePx + 'px';
+          prose.style.lineHeight = (currentSizePx * 1.8) + 'px';
+        }
+      });
+    }
+
+    // Serif / Sans Toggle
+    let isSerif = false;
+    if (serifToggle && prose) {
+      serifToggle.addEventListener('click', () => {
+        isSerif = !isSerif;
+        if (isSerif) {
+          prose.style.fontFamily = '"Noto Serif KR", "Batang", serif';
+          serifToggle.textContent = '고딕체';
+          serifToggle.classList.add('bg-accent', 'text-on-accent');
+          serifToggle.classList.remove('bg-paper', 'text-ink');
+        } else {
+          prose.style.fontFamily = '';
+          serifToggle.textContent = '명조체';
+          serifToggle.classList.remove('bg-accent', 'text-on-accent');
+          serifToggle.classList.add('bg-paper', 'text-ink');
+        }
+      });
+    }
+
+    // Native Share or fallback alert
+    const shareBtn = document.getElementById('share-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (navigator.share) {
+          navigator.share({
+            title: '유실된 궤도에서의 밀약 - WebSso',
+            url: window.location.href
+          }).catch(() => {});
+        } else {
+          navigator.clipboard.writeText(window.location.href);
+          const originalText = shareBtn.querySelector('span:last-child').textContent;
+          shareBtn.querySelector('span:last-child').textContent = '복사됨';
+          setTimeout(() => {
+            shareBtn.querySelector('span:last-child').textContent = originalText;
+          }, 1800);
+        }
+      });
+    }
+  })();
+</script></main>
+<!-- FOOTER (Preserved Pilot v0.3) -->
+<footer class="w-full bg-white border-t border-gray-200 py-8">
+<div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-center md:justify-start gap-2">
+<span class="text-sm font-bold text-ink">WebSso</span>
+<span class="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200 font-semibold">WebSso 공개 파일럿 v0.3</span>
+</div>
+<p class="text-xs text-muted">© 2024 WebSso. All rights reserved. 매일 하나의 글감으로 피어나는 서사.</p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-5 text-xs text-muted">
+<a class="hover:text-ink transition-colors" data-path="terms" href="#">이용약관</a>
+<a class="hover:text-ink transition-colors" data-path="privacy" href="#">개인정보처리방침</a>
+<a class="hover:text-ink transition-colors" data-path="feedback" href="#">피드백 보내기</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Feed Script -->
+<script>
+    (function initWebSso() {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const sortButtons = document.querySelectorAll('.sort-btn');
+      const storyCards = document.querySelectorAll('.story-card');
+      const likeButtons = document.querySelectorAll('.like-btn');
+      const countdownTimer = document.getElementById('countdown-timer');
+
+      // Filter Logic
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach(t => {
+            t.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-medium text-muted bg-paper shadow-sm hover:text-ink transition-all';
+          });
+          tab.className = 'filter-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-accent text-white shadow-sm transition-all';
+
+          const category = tab.dataset.category;
+          storyCards.forEach(card => {
+            const cardCat = card.dataset.cat;
+            if (category === 'all') {
+              card.style.display = 'flex';
+            } else if (category === 'fiction') {
+              card.style.display = (cardCat === 'fiction') ? 'flex' : 'none';
+            } else if (category === 'daily') {
+              card.style.display = (cardCat === 'daily') ? 'flex' : 'none';
+            }
+          });
+        });
+      });
+
+      // Sorting Logic
+      sortButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sortButtons.forEach(b => {
+            b.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted hover:text-ink transition-all';
+          });
+          btn.className = 'sort-btn px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-accent transition-all';
+
+          const sortBy = btn.dataset.sort;
+          const grid = document.getElementById('story-grid');
+          const cardsArray = Array.from(storyCards);
+
+          cardsArray.sort((a, b) => {
+            if (sortBy === 'popular') {
+              return parseInt(b.dataset.likes, 10) - parseInt(a.dataset.likes, 10);
+            } else {
+              return parseInt(a.dataset.date, 10) - parseInt(b.dataset.date, 10);
+            }
+          });
+
+          cardsArray.forEach(card => grid.appendChild(card));
+        });
+      });
+
+      // Interactive Like Buttons
+      likeButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isLiked = btn.dataset.liked === 'true';
+          const numSpan = btn.querySelector('.like-num');
+          const iconSpan = btn.querySelector('.material-symbols-outlined');
+          let currentCount = parseInt(numSpan.textContent, 10);
+
+          if (isLiked) {
+            btn.dataset.liked = 'false';
+            btn.className = 'like-btn flex items-center gap-1 text-muted hover:text-primary transition-colors';
+            iconSpan.style.fontVariationSettings = "'FILL' 0";
+            numSpan.textContent = currentCount - 1;
+          } else {
+            btn.dataset.liked = 'true';
+            btn.className = 'like-btn flex items-center gap-1 text-primary hover:scale-105 transition-transform';
+            iconSpan.style.fontVariationSettings = "'FILL' 1";
+            numSpan.textContent = currentCount + 1;
+          }
+        });
+      });
+
+      // Countdown Clock Simulation
+      if (countdownTimer) {
+        let totalSeconds = 6 * 3600 + 16 * 60 + 50;
+        setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            countdownTimer.textContent = `${h}:${m}:${s}`;
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+
+
+</body></html>
