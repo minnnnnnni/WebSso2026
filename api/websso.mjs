@@ -17,6 +17,7 @@ export default {
     if (!worker || !secret) return reply('SERVICE_UNAVAILABLE', 503);
 
     const headers = new Headers({
+      'accept-encoding': 'identity',
       'x-websso-proxy': secret,
       'x-websso-client': request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || 'unknown',
     });
@@ -29,8 +30,17 @@ export default {
       if (body && body.byteLength > (resource === 'posts' ? 128 * 1024 : 4096)) {
         return reply('INVALID_INPUT', 400);
       }
-      return await fetch(new URL(`/api/v1/${resource}`, worker), {
+      const upstream = await fetch(new URL(`/api/v1/${resource}`, worker), {
         method: request.method, headers, body, redirect: 'error',
+      });
+      // Fetch may decode the body while leaving the original wire headers intact.
+      const responseHeaders = new Headers(upstream.headers);
+      responseHeaders.delete('content-encoding');
+      responseHeaders.delete('content-length');
+      return new Response(upstream.body, {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        headers: responseHeaders,
       });
     } catch {
       return reply('SERVICE_UNAVAILABLE', 503);
