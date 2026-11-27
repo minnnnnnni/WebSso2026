@@ -5,6 +5,7 @@ import type { ManuscriptBlock } from './manuscript';
 export type Tag = 'fiction' | 'daily';
 
 export interface Prompt {
+  id: string;
   date: string;
   kind: string;
   text: string;
@@ -13,6 +14,7 @@ export interface Prompt {
 
 export interface Post {
   id: string;
+  promptId: string;
   date: string;
   author: string;
   tag: Tag | null;
@@ -64,14 +66,14 @@ const today = dateFor(0);
 export const demo: Library = {
   today,
   prompts: [
-    { date: today, kind: '첫 문장', text: '그날 노을빛은 유달리 번쩍였다.', question: '어떤 풍경을 볼 때 문득 떠오르는 사람이 있나요?' },
+    { id: 'demo-sunset', date: today, kind: '첫 문장', text: '그날 노을빛은 유달리 번쩍였다.', question: '어떤 풍경을 볼 때 문득 떠오르는 사람이 있나요?' },
   ],
-  posts: [
+  posts: ([
     { id: 'the-last-train', date: today, author: '모연', tag: 'fiction', publishedAt: `${today}T00:10:00Z`, body: '그날 노을빛은 유달리 번쩍였다. 지하철 창에 걸린 주황색이 휙 지나가자, 맞은편에 앉은 아이가 유리창을 두드렸다.\n\n“저기요. 아까 지나간 역, 이름이 뭐였어요?”\n\n나는 대답하려다 멈췄다. 창밖으로 같은 역이 한 번 더 나타났다.', likes: 18, relayEnabled: true, parentId: null },
     { id: 'way-home', date: today, author: '해온', tag: 'daily', publishedAt: `${today}T00:20:00Z`, body: '퇴근길에 신호등이 오래 빨간색이었다. 휴대폰을 보려다가 건물 사이로 들어오는 빛을 한참 봤다.\n\n어릴 때는 그런 빛이 들면 밥 먹으라는 소리가 뒤따랐다. 집에 거의 도착했을 때 오랜만에 엄마한테 전화를 걸었다.', likes: 12, relayEnabled: false, parentId: null },
     { id: 'the-postcard', date: today, author: '소금', tag: 'daily', publishedAt: `${today}T00:30:00Z`, body: '하루 동안 딱 하나만 남길 수 있는 카메라가 있다면, 오늘은 노을 대신 그 아래에서 잠들어 있던 고양이를 찍었을 것이다.', likes: 12, relayEnabled: false, parentId: null },
     { id: 'same-station', date: today, author: '은재', tag: 'fiction', publishedAt: `${today}T00:40:00Z`, body: '아이의 물음에 대답한 것은 내가 아니었다. 아무도 켜지 않은 안내 방송에서 우리 동네의 옛 이름이 흘러나왔다.', likes: 7, relayEnabled: false, parentId: 'the-last-train' },
-  ],
+  ] satisfies Omit<Post, 'promptId'>[]).map(post => ({ ...post, promptId: 'demo-sunset' })),
 };
 
 export async function loadLibrary(signal: AbortSignal): Promise<LibraryResponse & { sample?: boolean }> {
@@ -136,6 +138,7 @@ export async function changeSession(action: 'login' | 'signup' | 'logout', value
 }
 
 const publishErrors: Record<string, string> = {
+  TAG_REQUIRED: '창작 또는 오늘의 기록 태그를 선택해 주세요.',
   EMPTY_POST: '본문을 입력해 주세요.',
   POST_TOO_LONG: '3,000자 이하의 글을 게시할 수 있어요.',
   RELAY_UNAVAILABLE: '지금은 원작을 이어 쓸 수 없어요. 초안은 이 브라우저에 남아 있어요.',
@@ -143,8 +146,20 @@ const publishErrors: Record<string, string> = {
   POST_UNAVAILABLE: '이미 게시한 글을 지금은 볼 수 없어요.',
 };
 
-export async function publishDraft(values: {
-  date: string; body: string; blocks: ManuscriptBlock[]; tag: Tag | null; parentId: string | null; publicationKey: string;
+interface PostContent {
+  body: string;
+  blocks: ManuscriptBlock[];
+  tag: Tag;
+}
+
+export interface EditablePost {
+  body: string;
+  blocks: ManuscriptBlock[] | null;
+  tag: Tag | null;
+}
+
+export async function publishDraft(values: PostContent & {
+  date: string; promptId: string; parentId: string | null; publicationKey: string;
 }): Promise<Post | null> {
   const response = await fetch('/api/v1/posts', {
     method: 'POST',
@@ -157,6 +172,26 @@ export async function publishDraft(values: {
     throw new Error(publishErrors[data?.error] ?? '글을 게시하지 못했어요. 다시 시도해 주세요.');
   }
   return data.post;
+}
+
+export async function readPublishedPost(id: string, signal: AbortSignal): Promise<EditablePost> {
+  const response = await fetch(`/api/v1/posts/${id}`, { signal });
+  if (!response.ok) throw new Error('수정할 글을 불러오지 못했어요.');
+  return response.json();
+}
+
+export async function changePublishedPost(id: string, values?: PostContent) {
+  const response = await fetch(`/api/v1/posts/${id}`, {
+    method: values ? 'PATCH' : 'DELETE',
+    headers: { 'content-type': 'application/json', 'x-websso-request': '1' },
+    body: values ? JSON.stringify(values) : undefined,
+  });
+  if (response.status === 401) return false;
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new Error(publishErrors[data?.error] ?? (values ? '글을 수정하지 못했어요.' : '글을 삭제하지 못했어요.'));
+  }
+  return true;
 }
 
 export function displayDate(value: string) {

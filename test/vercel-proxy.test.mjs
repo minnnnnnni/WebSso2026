@@ -9,7 +9,9 @@ test('forwards decoded Worker JSON with the original status and session cookie',
   const payload = { prompts: [{ text: '오늘의 글감' }] };
   const cookie = 'websso_session=test; Path=/; HttpOnly';
   const compressed = gzipSync(JSON.stringify(payload));
+  const requests = [];
   const worker = createServer((request, response) => {
+    requests.push([request.method, request.url]);
     response.writeHead(200, {
       'cache-control': 'private, no-store',
       'content-encoding': 'gzip',
@@ -46,4 +48,19 @@ test('forwards decoded Worker JSON with the original status and session cookie',
   assert.equal(response.headers.get('set-cookie'), cookie);
   assert.equal(response.headers.get('cache-control'), 'private, no-store');
   assert.deepEqual(await response.json(), payload);
+
+  const postUrl = 'https://example.test/api/websso?resource=posts&postId=my-post';
+  const edit = await proxy.fetch(new Request(postUrl, {
+    method: 'PATCH',
+    headers: { origin: 'https://example.test', 'x-websso-request': '1' },
+    body: JSON.stringify({ tag: 'fiction' }),
+  }));
+  assert.equal(edit.status, 200);
+  await edit.arrayBuffer();
+  const denied = await proxy.fetch(new Request(postUrl, {
+    method: 'DELETE',
+    headers: { origin: 'https://another.example', 'x-websso-request': '1' },
+  }));
+  assert.equal(denied.status, 403);
+  assert.deepEqual(requests, [['GET', '/api/v1/library'], ['PATCH', '/api/v1/posts/my-post']]);
 });

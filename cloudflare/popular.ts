@@ -7,6 +7,7 @@ const rankingSize = 24;
 
 interface RankingRow {
   id: string;
+  promptId: string;
   date: string;
   author: string;
   tag: Tag | null;
@@ -43,7 +44,7 @@ export async function popularPosts(request: Request, env: Env, today: string, li
       SELECT post_id, COUNT(*) AS amount FROM post_likes
       WHERE liked_at >= ?1 AND liked_at <= ?2 GROUP BY post_id
     )
-    SELECT p.id, p.date, p.author, p.tag, p.published_at AS publishedAt, p.body,
+    SELECT p.id, p.date, p.prompt_id AS promptId, p.author, p.tag, p.published_at AS publishedAt, p.body,
       p.likes + (SELECT COUNT(*) FROM post_likes WHERE post_id = p.id) AS likes,
       COALESCE(weekly.amount, 0) AS weeklyLikes, p.relay_enabled AS relayEnabled, original.id AS parentId,
       (p.parent_id IS NOT NULL AND original.id IS NULL) AS originalUnavailable,
@@ -52,8 +53,7 @@ export async function popularPosts(request: Request, env: Env, today: string, li
     FROM posts AS p
     LEFT JOIN weekly ON p.id = weekly.post_id
     LEFT JOIN post_likes AS mine ON mine.post_id = p.id AND mine.account_id = ?3
-    JOIN prompt_assignments AS assignment ON assignment.date = p.date
-    JOIN prompts AS prompt ON prompt.id = assignment.prompt_id
+    JOIN prompts AS prompt ON prompt.id = p.prompt_id
     LEFT JOIN posts AS original ON original.id = p.parent_id AND original.visibility = 'public'
       AND original.date <= ?4 AND (?3 <> '' OR original.date = ?4)
     WHERE p.visibility = 'public' AND p.date <= ?4
@@ -74,7 +74,7 @@ export async function popularPosts(request: Request, env: Env, today: string, li
         UNION ALL
         SELECT post_id, account_id, liked_at FROM demo_post_likes
       )
-      SELECT template.id, COALESCE(p.date, dates.date) AS date, template.author, template.tag,
+      SELECT template.id, template.prompt_id AS promptId, COALESCE(p.date, dates.date) AS date, template.author, template.tag,
         COALESCE(p.published_at, dates.date || 'T' || template.posted_at || 'Z') AS publishedAt,
         COALESCE(p.body, template.body) AS body, template.likes + (SELECT COUNT(*) FROM reactions WHERE post_id = template.id) AS likes,
         template.likes + (SELECT COUNT(*) FROM reactions WHERE post_id = template.id AND liked_at BETWEEN ?2 AND ?3) AS weeklyLikes,
@@ -102,7 +102,7 @@ export async function popularPosts(request: Request, env: Env, today: string, li
     .map(({ weeklyLikes, likedAt, demoOnly, kind, text, question, relayEnabled, originalUnavailable, viewerLiked, ...post }) => ({
       weeklyLikes,
       demoOnly: Boolean(demoOnly),
-      prompt: { date: post.date, kind, text, question },
+      prompt: { id: post.promptId, date: post.date, kind, text, question },
       post: { ...post, relayEnabled: Boolean(relayEnabled), originalUnavailable: Boolean(originalUnavailable), viewerLiked: Boolean(viewerLiked) },
     }));
   return json({ entries, demo });

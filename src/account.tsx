@@ -10,7 +10,7 @@ export function loginLink(path: string) {
 export function nextPage(search: string) {
   const value = new URLSearchParams(search).get('next');
   const next = value === '/' ? value : value?.replace(/\/$/, '') ?? '';
-  return /^\/(?:prompts(?:\/[\d-]+)?|write(?:\/[a-z\d~-]+)?|posts\/[a-z\d-]+|mypage|popular)?$/i.test(next) ? next : '/';
+  return /^\/(?:prompts(?:\/[\d-]+)?|write(?:\/[a-z\d~-]+)?|posts\/[a-z\d-]+(?:\/edit)?|mypage|popular)?$/i.test(next) ? next : '/';
 }
 
 export function AccountForm({ signup, next, onSuccess }: {

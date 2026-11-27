@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { changeSession, displayDate, loadLibrary, loadRanking, publishDraft, savePostLike, tags } from './content';
+import { changePublishedPost, changeSession, displayDate, loadLibrary, loadRanking, publishDraft, readPublishedPost, savePostLike, tags } from './content';
 import { postCharacterLimit } from './character-count';
 import { BlockEditor, newDraftBlock, publicBlocks } from './block-editor';
 import { manuscriptBody, manuscriptLength } from './manuscript';
@@ -12,6 +12,7 @@ import type { Draft } from './drafts';
 import './style.css';
 
 const postUrl = (post: Post) => `/posts/${post.id}`;
+const editUrl = (post: Post) => `${postUrl(post)}/edit`;
 const promptUrl = (prompt: Prompt) => `/prompts/${prompt.date}`;
 const draftUrl = (prompt: Prompt, original?: Post) => `/write/${prompt.date}${original ? `~${original.id}` : ''}`;
 const number = new Intl.NumberFormat('ko-KR');
@@ -108,6 +109,7 @@ function Archive({ library }: { library: Library }) {
 interface Reactions {
   onLoginRequired(): void;
   onLikeChanged(id: string, state: LikeState): void;
+  onPostChanged(to: string): void;
 }
 
 function LikeButton({ post, onLoginRequired, onLikeChanged }: { post: Post } & Reactions) {
@@ -143,10 +145,25 @@ function LikeButton({ post, onLoginRequired, onLikeChanged }: { post: Post } & R
 function Detail({ post, prompt, posts, from, demoOnly, ...reactions }: {
   post: Post; prompt: Prompt; posts: Post[]; from?: PostSource; demoOnly?: boolean;
 } & Reactions) {
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const original = posts.find(candidate => candidate.id === post.parentId);
   const relays = posts.filter(candidate => candidate.parentId === post.id);
   const otherPosts = posts.filter(candidate => candidate.id !== post.id && candidate.parentId !== post.id && candidate.id !== original?.id);
   const back = from ? backLinks[from] : { href: promptUrl(prompt), label: '← 같은 글감의 글' };
+  async function remove() {
+    if (deleting || !window.confirm('이 글을 삭제할까요? 삭제하면 공개 목록에서 내려가요.')) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      if (await changePublishedPost(post.id)) reactions.onPostChanged('/mypage');
+      else reactions.onLoginRequired();
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : '글을 삭제하지 못했어요.');
+    } finally {
+      setDeleting(false);
+    }
+  }
   return <div className="reading">
     <a className="text-link" href={back.href}>{back.label}</a>
     <article>
@@ -159,8 +176,13 @@ function Detail({ post, prompt, posts, from, demoOnly, ...reactions }: {
       <p className="manuscript">{post.body}</p>
       <div className="actions reading-actions">
         <LikeButton post={post} {...reactions} />
+        {post.viewerOwns && <>
+          <a className="button" href={editUrl(post)}>수정하기</a>
+          <button className="button" type="button" onClick={remove} disabled={deleting}>{deleting ? '삭제 중…' : '삭제하기'}</button>
+        </>}
         {!demoOnly && canRelay(post) && <a className="button" href={draftUrl(prompt, post)}>이어서 쓰기 ↗</a>}
       </div>
+      {deleteError && <p className="over-limit" role="alert">{deleteError}</p>}
     </article>
     {relays.length > 0 && <section className="reading-section"><h2>이어서 쓴 이야기</h2><PostCards posts={relays} /></section>}
     <section className="reading-section"><h2>같은 글감의 다른 글</h2><PostCards posts={otherPosts} /></section>
@@ -220,7 +242,7 @@ function Popular({ postId, source = 'popular', ...reactions }: {
     const entry = ranking.entries.find(item => item.post.id === postId);
     if (!entry && source === 'liked') return <Popular postId={postId} {...reactions} />;
     if (!entry) return <Missing />;
-    const related = ranking.entries.filter(item => item.prompt.date === entry.prompt.date && item.prompt.text === entry.prompt.text);
+    const related = ranking.entries.filter(item => item.prompt.id === entry.prompt.id);
     return <Detail post={entry.post} prompt={entry.prompt} posts={related.map(item => item.post)} from={source} demoOnly={entry.demoOnly} {...reactions} />;
   }
   return <>
@@ -234,10 +256,11 @@ function Popular({ postId, source = 'popular', ...reactions }: {
   </>;
 }
 
-function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPublished }: {
-  id: string; prompt: Prompt; original?: Post; relayRequested: boolean;
+function Editor({ id, prompt, original, editing, relayRequested = false, onLoginRequired, onPublished, onPostChanged }: {
+  id: string; prompt: Prompt; original?: Post; editing?: Post; relayRequested?: boolean;
   onLoginRequired(): void;
   onPublished(post: Post): void;
+  onPostChanged(to: string): void;
 }) {
   const [draft, setDraft] = useState<Draft>(() => ({ body: '', tag: null, blocks: [newDraftBlock()], speakers: [] }));
   const [ready, setReady] = useState(false);
@@ -245,15 +268,39 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
   const [preview, setPreview] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState('');
+  const [tagError, setTagError] = useState(false);
   const publishingNow = useRef(false);
   const latestSave = useRef(0);
   const previewButton = useRef<HTMLButtonElement>(null);
+  const tagSelect = useRef<HTMLSelectElement>(null);
   const blocks = draft.blocks ?? [];
   const speakers = draft.speakers ?? [];
   const count = manuscriptLength(blocks);
   const overLimit = count > limit;
 
   useEffect(() => {
+    if (editing) {
+      const controller = new AbortController();
+      void readPublishedPost(editing.id, controller.signal).then(post => {
+        if (controller.signal.aborted) return;
+        const speakers: NonNullable<Draft['speakers']> = [];
+        const blocks = post.blocks?.map(block => {
+          if (block.kind === 'paragraph') return newDraftBlock(block.text);
+          let speaker = speakers.find(item => item.name === block.speakerName);
+          if (!speaker) {
+            speaker = { id: crypto.randomUUID(), name: block.speakerName, pinned: false, lastUsed: 0 };
+            speakers.push(speaker);
+          }
+          return newDraftBlock(block.text, speaker.id);
+        }) ?? [newDraftBlock(post.body)];
+        setDraft({ body: post.body, tag: post.tag, blocks, speakers });
+        setStatus('변경사항은 저장할 때 반영돼요.');
+        setReady(true);
+      }, error => {
+        if (!controller.signal.aborted) setStatus(error.message);
+      });
+      return () => controller.abort();
+    }
     let active = true;
     readDraft(id).then(saved => {
       if (!active) return;
@@ -265,10 +312,11 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
     }).catch(() => { if (active) setStatus('초안을 불러오지 못했어요'); })
       .finally(() => { if (active) setReady(true); });
     return () => { active = false; };
-  }, [id]);
+  }, [id, editing]);
 
   function update(next: Draft) {
     setDraft(next);
+    if (editing) return;
     const revision = ++latestSave.current;
     setStatus('저장 중…');
     void saveDraft(id, next).then(
@@ -283,21 +331,32 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
 
   async function publish() {
     if (publishingNow.current || !ready || !draft.body.trim() || overLimit || (relayRequested && !original)) return;
+    const tag = draft.tag;
+    if (!tag) {
+      setTagError(true);
+      tagSelect.current?.focus();
+      return;
+    }
     publishingNow.current = true;
     setPublishing(true);
     setPublishError('');
-    const publicationKey = draft.publicationKey ?? crypto.randomUUID();
-    const next = { ...draft, publicationKey };
-    setDraft(next);
     try {
+      const content = { body: draft.body, tag, blocks: publicBlocks(blocks, speakers) };
+      if (editing) {
+        if (await changePublishedPost(editing.id, content)) onPostChanged(postUrl(editing));
+        else onLoginRequired();
+        return;
+      }
+      const publicationKey = draft.publicationKey ?? crypto.randomUUID();
+      const next = { ...draft, publicationKey };
+      setDraft(next);
       const revision = ++latestSave.current;
       await saveDraft(id, next).catch(() => {
         throw new Error('초안을 이 브라우저에 저장하지 못했어요. 다시 시도해 주세요.');
       });
       if (revision === latestSave.current) setStatus('이 브라우저에 저장됨');
       const post = await publishDraft({
-        date: prompt.date, body: next.body, tag: next.tag, publicationKey,
-        blocks: publicBlocks(blocks, speakers), parentId: original?.id ?? null,
+        ...content, date: prompt.date, promptId: prompt.id, publicationKey, parentId: original?.id ?? null,
       });
       if (!post) {
         onLoginRequired();
@@ -314,9 +373,9 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
   }
 
   return <div className="reading">
-    <a className="text-link" href={original ? postUrl(original) : promptUrl(prompt)}>← {original ? '원작으로' : '글감으로'}</a>
+    <a className="text-link" href={editing ? postUrl(editing) : original ? postUrl(original) : promptUrl(prompt)}>← {editing ? '게시글로' : original ? '원작으로' : '글감으로'}</a>
     <header className="page-title">
-      <div className="eyebrow"><span>{relayRequested ? '이어서 쓰기' : '비공개 초안'}</span><time dateTime={prompt.date}>{displayDate(prompt.date)}</time></div>
+      <div className="eyebrow"><span>{editing ? '글 수정' : relayRequested ? '이어서 쓰기' : '비공개 초안'}</span><time dateTime={prompt.date}>{displayDate(prompt.date)}</time></div>
       <h1>{prompt.text}</h1>
       <p>{prompt.question}</p>
       {relayRequested && <p className="relay-context">{original ? `${original.author}의 이야기를 이어 쓰고 있어요.` : '지금은 원작을 이어 쓸 수 없어요. 초안은 계속 편집할 수 있어요.'}</p>}
@@ -339,11 +398,13 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
     <div className="editor-footer">
       <label className="draft-tag" htmlFor="draft-tag">글 태그
         <span className="tag-select" data-selected={draft.tag !== null}>
-          <select id="draft-tag" value={draft.tag ?? ''} disabled={!ready || publishing} onChange={event => {
+          <select ref={tagSelect} id="draft-tag" value={draft.tag ?? ''} disabled={!ready || publishing} required
+            aria-invalid={tagError} aria-describedby={tagError ? 'draft-tag-error' : undefined} onChange={event => {
             const value = event.target.value;
+            setTagError(false);
             update({ ...draft, tag: value === 'fiction' || value === 'daily' ? value : null });
           }}>
-            <option value="">태그 없음</option>
+            <option value="">태그 선택</option>
             {(Object.keys(tags) as Tag[]).map(tag => <option key={tag} value={tag}>{tags[tag]}</option>)}
           </select>
         </span>
@@ -352,10 +413,11 @@ function Editor({ id, prompt, original, relayRequested, onLoginRequired, onPubli
         <button ref={previewButton} className="button" type="button" aria-pressed={preview} onClick={() => setPreview(value => !value)}>{preview ? '계속 쓰기' : '미리보기'}</button>
         <button className="button primary" type="button" aria-describedby="publish-hint"
           disabled={!ready || publishing || !draft.body.trim() || overLimit || (relayRequested && !original)}
-          onClick={publish}>{publishing ? '게시 중…' : '저장하기'}</button>
+          onClick={publish}>{publishing ? '저장 중…' : editing ? '수정 저장' : '저장하기'}</button>
       </div>
     </div>
-    <p className="publish-hint" id="publish-hint">저장하기를 누르면 이 글감의 참여작으로 게시돼요.</p>
+    <p className="publish-hint" id="publish-hint">{editing ? '수정한 원고와 태그를 게시글에 반영해요.' : '저장하기를 누르면 이 글감의 참여작으로 게시돼요.'}</p>
+    {tagError && <p className="over-limit" id="draft-tag-error" role="alert">창작 또는 오늘의 기록 태그를 선택해 주세요.</p>}
     {publishError && <p className="over-limit" role="alert">{publishError}</p>}
   </div>;
 }
@@ -371,32 +433,36 @@ function canRelay(post: Post) {
 function Page({ path, library, from, onPublished, ...reactions }: {
   path: string; library: Library; from?: PostSource; onPublished(post: Post): void;
 } & Reactions) {
-  const [section, key, extra] = path.split('/').slice(1);
+  const [section, key, extra, tail] = path.split('/').slice(1);
   if (!section) {
     const prompt = library.prompts.find(item => item.date === (library.homePromptDate ?? library.today));
-    return prompt ? <PromptPage prompt={prompt} today headingDate={library.today} posts={library.posts.filter(post => post.date === prompt.date)} />
+    return prompt ? <PromptPage prompt={prompt} today headingDate={library.today} posts={library.posts.filter(post => post.promptId === prompt.id)} />
       : <div className="page-title"><h1>오늘의 글감이 아직 준비되지 않았어요.</h1><a className="text-link" href="/prompts">지난 글감 둘러보기</a></div>;
   }
-  if (extra) return <Missing />;
+  const editing = section === 'posts' && extra === 'edit' && !tail;
+  if (extra && !editing) return <Missing />;
   if (section === 'popular' && !key) return <Popular {...reactions} />;
   if (section === 'prompts' && !key) return <Archive library={library} />;
   if (section === 'prompts') {
     const prompt = library.prompts.find(item => item.date === key);
-    if (prompt) return <PromptPage prompt={prompt} today={prompt.date === library.today} posts={library.posts.filter(post => post.date === prompt.date)} />;
+    if (prompt) return <PromptPage prompt={prompt} today={prompt.date === library.today} posts={library.posts.filter(post => post.promptId === prompt.id)} />;
   }
   if (section === 'posts' && key) {
     const post = library.posts.find(item => item.id === key);
-    const prompt = library.prompts.find(item => item.date === post?.date);
-    if (post && prompt) return <Detail post={post} prompt={prompt} posts={library.posts.filter(item => item.date === prompt.date)} from={from} {...reactions} />;
+    const prompt = library.prompts.find(item => item.id === post?.promptId);
+    if (editing) return post?.viewerOwns && prompt
+      ? <Editor id={post.id} prompt={prompt} editing={post} onPublished={onPublished} {...reactions} />
+      : <Missing />;
+    if (post && prompt) return <Detail post={post} prompt={prompt} posts={library.posts.filter(item => item.promptId === prompt.id)} from={from} {...reactions} />;
     return <Popular postId={key} source={from === 'liked' ? 'liked' : 'popular'} {...reactions} />;
   }
   if (section === 'write') {
     const draftId = key || library.today;
     const [date, originalId, unexpected] = draftId.split('~');
     const prompt = library.prompts.find(item => item.date === date);
-    const original = library.posts.find(item => item.id === originalId && item.date === date && canRelay(item));
+    const original = library.posts.find(item => item.id === originalId && item.promptId === prompt?.id && canRelay(item));
     if (prompt && !unexpected) return <Editor key={draftId} id={draftId} prompt={prompt} original={original}
-      relayRequested={Boolean(originalId)} onLoginRequired={reactions.onLoginRequired} onPublished={onPublished} />;
+      relayRequested={Boolean(originalId)} onPublished={onPublished} {...reactions} />;
   }
   return <Missing />;
 }
@@ -442,12 +508,13 @@ function App() {
   const viewer = library?.viewer;
   const datedRoute = /^\/(?:prompts|write)\/(\d{4}-\d{2}-\d{2})(?:~[a-z\d-]+)?$/.exec(path);
   const isProtected = path === '/prompts' || path === '/prompts/' || path === '/mypage'
+    || /^\/posts\/[a-z\d-]+\/edit$/.test(path)
     || Boolean(datedRoute && library && datedRoute[1] < library.today && datedRoute[1] !== library.homePromptDate);
   const accountRoute = path === '/login' || path === '/signup';
   const next = nextPage(search);
   const from = new URLSearchParams(search).get('from');
 
-  function refreshAfterAuth(to: string) {
+  function refreshLibrary(to: string) {
     setLibrary(undefined);
     setFailed(false);
     setAttempt(value => value + 1);
@@ -460,7 +527,7 @@ function App() {
     setLogoutError('');
     try {
       await changeSession('logout');
-      refreshAfterAuth('/');
+      refreshLibrary('/');
     } catch (error) {
       setLogoutError(error instanceof Error ? error.message : '로그아웃하지 못했어요. 다시 시도해 주세요.');
     } finally {
@@ -490,12 +557,13 @@ function App() {
 
   let screen;
   if (accountRoute && !viewer) {
-    screen = <AccountForm key={locationKey} signup={path === '/signup'} next={next} onSuccess={() => refreshAfterAuth(next)} />;
+    screen = <AccountForm key={locationKey} signup={path === '/signup'} next={next} onSuccess={() => refreshLibrary(next)} />;
   } else if (library && (!isProtected || viewer) && !accountRoute) {
     screen = path === '/mypage' && viewer
       ? <MyPage viewer={viewer} logoutPending={logoutPending} onLogout={logout}><MyPosts posts={library.posts} /><LikedPosts /></MyPage>
       : <Page key={locationKey} path={path} library={library} from={from === 'liked' || from === 'popular' || from === 'mine' ? from : undefined}
-        onLoginRequired={() => refreshAfterAuth(loginLink(path))} onLikeChanged={updateLike} onPublished={showPublished} />;
+        onLoginRequired={() => refreshLibrary(loginLink(path))} onLikeChanged={updateLike}
+        onPublished={showPublished} onPostChanged={refreshLibrary} />;
   } else if (failed) {
     screen = <div className="page-title"><h1>글감을 불러오지 못했어요.</h1><button type="button" className="button" onClick={() => { setFailed(false); setAttempt(count => count + 1); }}>다시 시도</button></div>;
   } else {

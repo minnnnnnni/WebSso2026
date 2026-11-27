@@ -4,12 +4,15 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const resource = url.searchParams.get('resource');
+    const postId = url.searchParams.get('postId');
     const reply = (error, status) => Response.json({ error }, {
       status, headers: { 'cache-control': 'private, no-store' },
     });
     if (!resources.has(resource)) return reply('NOT_FOUND', 404);
-    if (request.method !== 'GET' && request.method !== 'POST') return reply('METHOD_NOT_ALLOWED', 405);
-    if (request.method === 'POST' && (request.headers.get('origin') !== url.origin
+    if (postId !== null && (resource !== 'posts' || !/^[a-z0-9-]{1,64}$/.test(postId))) return reply('NOT_FOUND', 404);
+    const methods = postId ? ['GET', 'PATCH', 'DELETE'] : ['GET', 'POST'];
+    if (!methods.includes(request.method)) return reply('METHOD_NOT_ALLOWED', 405);
+    if (request.method !== 'GET' && (request.headers.get('origin') !== url.origin
       || request.headers.get('x-websso-request') !== '1')) return reply('FORBIDDEN', 403);
 
     const worker = process.env.WEBSSO_WORKER_URL;
@@ -26,11 +29,11 @@ export default {
       if (value) headers.set(name, value);
     }
     try {
-      const body = request.method === 'POST' ? await request.arrayBuffer() : undefined;
+      const body = request.method === 'GET' ? undefined : await request.arrayBuffer();
       if (body && body.byteLength > (resource === 'posts' ? 128 * 1024 : 4096)) {
         return reply('INVALID_INPUT', 400);
       }
-      const upstream = await fetch(new URL(`/api/v1/${resource}`, worker), {
+      const upstream = await fetch(new URL(`/api/v1/${resource}${postId ? `/${postId}` : ''}`, worker), {
         method: request.method, headers, body, redirect: 'error',
       });
       // Fetch may decode the body while leaving the original wire headers intact.

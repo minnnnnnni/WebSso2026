@@ -1,7 +1,7 @@
 import type { Library, Post } from '../src/content';
 import { getViewer, handleAuth, isTrustedProxy, json } from './auth';
 import type { Env } from './auth';
-import { publishPost } from './posts';
+import { managePost, publishPost } from './posts';
 import { changePostLike, popularPosts } from './popular';
 
 const dayInKorea = new Intl.DateTimeFormat('sv-SE', {
@@ -13,10 +13,12 @@ export default {
     if (!isTrustedProxy(request, env)) return json({ error: 'FORBIDDEN' }, 403);
     const path = new URL(request.url).pathname;
     const auth = /^\/api\/v1\/(signup|login|logout|session)$/.exec(path);
+    const memberPost = /^\/api\/v1\/posts\/([a-z0-9-]{1,64})$/.exec(path);
 
     const today = dayInKorea.format(new Date());
     try {
       if (auth) return await handleAuth(request, env, auth[1]);
+      if (memberPost) return await managePost(request, env, memberPost[1]);
       if (path === '/api/v1/posts') return await publishPost(request, env, today);
       if (path === '/api/v1/popular') return await popularPosts(request, env, today);
       if (path === '/api/v1/liked') return await popularPosts(request, env, today, true);
@@ -48,14 +50,14 @@ export default {
 
       const [prompts, posts] = await Promise.all([
         env.DB.prepare(`
-          SELECT assignments.date, prompts.kind, prompts.text, prompts.question
+          SELECT assignments.date, prompts.id, prompts.kind, prompts.text, prompts.question
           FROM prompt_assignments AS assignments
           JOIN prompts ON prompts.id = assignments.prompt_id
           WHERE assignments.date <= ?1 AND (?2 = 1 OR assignments.date IN (?1, ?3))
           ORDER BY assignments.date DESC
         `).bind(today, Number(Boolean(viewer)), homePromptDate).all<Library['prompts'][number]>(),
         env.DB.prepare(`
-          SELECT post.id, post.date, post.author, post.tag, post.published_at AS publishedAt,
+          SELECT post.id, post.date, post.prompt_id AS promptId, post.author, post.tag, post.published_at AS publishedAt,
                  post.body, post.likes + (SELECT COUNT(*) FROM post_likes WHERE post_id = post.id) AS likes,
                  EXISTS (SELECT 1 FROM post_likes WHERE post_id = post.id AND account_id = ?3) AS viewerLiked,
                  COALESCE(post.author_id = NULLIF(?3, ''), 0) AS viewerOwns,
