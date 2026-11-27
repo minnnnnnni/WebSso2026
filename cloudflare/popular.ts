@@ -26,7 +26,7 @@ interface RankingRow {
 }
 
 async function hasDemoLikes(env: Env) {
-  return env.LOCAL_AUTH === '1' && Boolean(await env.DB.prepare(
+  return Boolean(await env.DB.prepare(
     "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'demo_post_likes'",
   ).first());
 }
