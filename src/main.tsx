@@ -74,11 +74,11 @@ function Feed({ posts }: { posts: Post[] }) {
   );
 }
 
-function PromptPage({ prompt, today, posts }: { prompt: Prompt; today: boolean; posts: Post[] }) {
+function PromptPage({ prompt, today, posts, headingDate = prompt.date }: { prompt: Prompt; today: boolean; posts: Post[]; headingDate?: string }) {
   return <>
     {!today && <a className="text-link archive-back" href="/prompts">← 글감 보관함으로</a>}
     <section className="prompt">
-      <div className="eyebrow"><span>{today ? '오늘의 글감' : '지난 글감'}</span><time dateTime={prompt.date}>{displayDate(prompt.date)}</time></div>
+      <div className="eyebrow"><span>{today ? '오늘의 글감' : '지난 글감'}</span><time dateTime={headingDate}>{displayDate(headingDate)}</time></div>
       <span className="kind">{prompt.kind}</span>
       <h1>{prompt.text}</h1>
       <p>{prompt.question}</p>
@@ -373,8 +373,8 @@ function Page({ path, library, from, onPublished, ...reactions }: {
 } & Reactions) {
   const [section, key, extra] = path.split('/').slice(1);
   if (!section) {
-    const prompt = library.prompts.find(item => item.date === library.today);
-    return prompt ? <PromptPage prompt={prompt} today posts={library.posts.filter(post => post.date === prompt.date)} />
+    const prompt = library.prompts.find(item => item.date === (library.homePromptDate ?? library.today));
+    return prompt ? <PromptPage prompt={prompt} today headingDate={library.today} posts={library.posts.filter(post => post.date === prompt.date)} />
       : <div className="page-title"><h1>오늘의 글감이 아직 준비되지 않았어요.</h1><a className="text-link" href="/prompts">지난 글감 둘러보기</a></div>;
   }
   if (extra) return <Missing />;
@@ -442,7 +442,7 @@ function App() {
   const viewer = library?.viewer;
   const datedRoute = /^\/(?:prompts|write)\/(\d{4}-\d{2}-\d{2})(?:~[a-z\d-]+)?$/.exec(path);
   const isProtected = path === '/prompts' || path === '/prompts/' || path === '/mypage'
-    || Boolean(datedRoute && library && datedRoute[1] < library.today);
+    || Boolean(datedRoute && library && datedRoute[1] < library.today && datedRoute[1] !== library.homePromptDate);
   const accountRoute = path === '/login' || path === '/signup';
   const next = nextPage(search);
   const from = new URLSearchParams(search).get('from');

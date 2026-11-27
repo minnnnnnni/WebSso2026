@@ -40,6 +40,7 @@ export interface Ranking {
 
 export interface Library {
   today: string;
+  homePromptDate?: string;
   prompts: Prompt[];
   posts: Post[];
 }

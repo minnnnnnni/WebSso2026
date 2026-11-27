@@ -11,6 +11,7 @@ export interface Env {
   DB: { prepare(sql: string): Statement };
   API_PROXY_SECRET: string;
   AUTH_PEPPER: string;
+  HOME_FEATURE?: string;
   LOCAL_AUTH?: string;
 }
 

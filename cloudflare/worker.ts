@@ -36,14 +36,24 @@ export default {
         LIMIT 1
       `).bind(today).run();
 
+      const [featureDay, featureId] = env.HOME_FEATURE?.split('/') ?? [];
+      const feature = featureDay === today && featureId
+        ? await env.DB.prepare(`
+            SELECT assignments.date FROM prompt_assignments AS assignments
+            JOIN prompts ON prompts.id = assignments.prompt_id
+            WHERE prompts.id = ? AND prompts.approved = 1 AND assignments.date <= ?
+          `).bind(featureId, today).first<{ date: string }>()
+        : null;
+      const homePromptDate = feature?.date ?? today;
+
       const [prompts, posts] = await Promise.all([
         env.DB.prepare(`
           SELECT assignments.date, prompts.kind, prompts.text, prompts.question
           FROM prompt_assignments AS assignments
           JOIN prompts ON prompts.id = assignments.prompt_id
-          WHERE assignments.date <= ?1 AND (?2 = 1 OR assignments.date = ?1)
+          WHERE assignments.date <= ?1 AND (?2 = 1 OR assignments.date IN (?1, ?3))
           ORDER BY assignments.date DESC
-        `).bind(today, Number(Boolean(viewer))).all<Library['prompts'][number]>(),
+        `).bind(today, Number(Boolean(viewer)), homePromptDate).all<Library['prompts'][number]>(),
         env.DB.prepare(`
           SELECT post.id, post.date, post.author, post.tag, post.published_at AS publishedAt,
                  post.body, post.likes + (SELECT COUNT(*) FROM post_likes WHERE post_id = post.id) AS likes,
@@ -54,10 +64,10 @@ export default {
           FROM posts AS post
           LEFT JOIN posts AS original
             ON original.id = post.parent_id AND original.visibility = 'public'
-            AND original.date <= ?1 AND (?2 = 1 OR original.date = ?1)
-          WHERE post.visibility = 'public' AND post.date <= ?1 AND (?2 = 1 OR post.date = ?1)
+            AND original.date <= ?1 AND (?2 = 1 OR original.date IN (?1, ?4))
+          WHERE post.visibility = 'public' AND post.date <= ?1 AND (?2 = 1 OR post.date IN (?1, ?4))
           ORDER BY post.published_at DESC, post.id ASC
-        `).bind(today, Number(Boolean(viewer)), viewer?.id ?? '').all<Omit<Post, 'relayEnabled' | 'originalUnavailable' | 'viewerLiked' | 'viewerOwns'> & {
+        `).bind(today, Number(Boolean(viewer)), viewer?.id ?? '', homePromptDate).all<Omit<Post, 'relayEnabled' | 'originalUnavailable' | 'viewerLiked' | 'viewerOwns'> & {
           viewerLiked: number;
           viewerOwns: number;
           relayEnabled: number;
@@ -67,6 +77,7 @@ export default {
 
       const library: Library = {
         today,
+        homePromptDate,
         prompts: prompts.results,
         posts: posts.results.map(post => ({
           ...post,
