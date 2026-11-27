@@ -589,7 +589,7 @@ function App() {
       </div>
     </header>
     {logoutError && <p className="shell logout-error" role="alert">{logoutError}</p>}
-    <main id="main-content" className="shell" tabIndex={-1}>
+    <main id="main-content" className={path === '/' ? 'shell home-page' : 'shell'} tabIndex={-1}>
       {screen}
     </main>
     <footer className="site-footer"><div className="shell"><strong>WebSso</strong><span>같은 글감, 다른 이야기</span>{library?.sample && <span className="demo-label">샘플 콘텐츠</span>}</div></footer>

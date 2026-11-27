@@ -64,6 +64,7 @@ nav a[aria-current] { color: var(--tertiary); text-decoration: underline; }
 .eyebrow > span:first-child { color: var(--tertiary); }
 .kind { display: inline-block; margin-top: 24px; padding: 5px 9px; background: var(--primary-soft); border-radius: 5px; font-weight: 700; font-size: .8rem; }
 .prompt h1 { max-width: 20ch; margin-block: 12px; font-size: clamp(2rem, 5vw, 3.75rem); }
+.home-page .prompt h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
 .prompt p, .page-title p { color: var(--muted); }
 .prompt .actions { margin-top: 24px; gap: 20px; }
 .text-link { color: var(--tertiary); font-size: .925rem; font-weight: 700; text-decoration: none; }
