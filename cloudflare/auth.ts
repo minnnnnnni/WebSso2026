@@ -11,6 +11,7 @@ export interface Env {
   DB: { prepare(sql: string): Statement };
   API_PROXY_SECRET: string;
   AUTH_PEPPER: string;
+  DEMO_LOGIN_PASSWORD?: string;
   HOME_FEATURE?: string;
   LOCAL_AUTH?: string;
 }
@@ -133,8 +134,10 @@ export async function handleAuth(request: Request, env: Env, action: string) {
 
   if (!env.AUTH_PEPPER) return json({ error: 'AUTH_UNAVAILABLE' }, 503);
   const data = await readJsonBody(request, 4096);
-  const username = typeof data?.username === 'string' ? data.username.trim().toLowerCase() : '';
-  const password = typeof data?.password === 'string' ? data.password : '';
+  const demo = action === 'login' && data?.demo === true;
+  if (demo && !env.DEMO_LOGIN_PASSWORD) return json({ error: 'DEMO_UNAVAILABLE' }, 503);
+  const username = demo ? 'demo' : typeof data?.username === 'string' ? data.username.trim().toLowerCase() : '';
+  const password = demo ? env.DEMO_LOGIN_PASSWORD ?? '' : typeof data?.password === 'string' ? data.password : '';
   const displayName = typeof data?.displayName === 'string' ? data.displayName.trim() : '';
   const signup = action === 'signup';
   if (!accountName.test(username) || password.length < 12 || password.length > 128
@@ -146,7 +149,7 @@ export async function handleAuth(request: Request, env: Env, action: string) {
   const client = request.headers.get('x-websso-client') ?? 'unknown';
   const source = await digest(`${env.AUTH_PEPPER}:${client}`);
   if (!await allowAttempt(env, `client:${action}:${source}`, signup ? 8 : 30, now)
-    || (!signup && !await allowAttempt(env, `login:${username}`, 10, now))) {
+    || (!signup && !demo && !await allowAttempt(env, `login:${username}`, 10, now))) {
     return json({ error: 'TOO_MANY_ATTEMPTS' }, 429);
   }
 
@@ -168,7 +171,9 @@ export async function handleAuth(request: Request, env: Env, action: string) {
       FROM accounts WHERE username = ?
     `).bind(username).first<Viewer & { salt: string; hash: string }>();
     const candidate = await derivePassword(password, account?.salt ?? '00000000000000000000000000000000', env.AUTH_PEPPER);
-    if (!account || !equal(candidate, account.hash)) return json({ error: 'INVALID_CREDENTIALS' }, 401);
+    if (!account || !equal(candidate, account.hash)) {
+      return demo ? json({ error: 'DEMO_UNAVAILABLE' }, 503) : json({ error: 'INVALID_CREDENTIALS' }, 401);
+    }
     viewer = { id: account.id, username: account.username, displayName: account.displayName };
   }
 

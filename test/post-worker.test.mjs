@@ -38,6 +38,7 @@ test('posts retain their prompt and only their author can edit or withdraw them'
   const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(module.contents).toString('base64')}`);
   const env = {
     API_PROXY_SECRET: 'test-proxy',
+    AUTH_PEPPER: 'test-auth-pepper',
     DB: { prepare(sql) {
       const statement = db.prepare(sql);
       return { bind(...values) {
@@ -60,6 +61,16 @@ test('posts retain their prompt and only their author can edit or withdraw them'
       method, headers, body: body === undefined ? undefined : JSON.stringify(body),
     }), env);
   }
+  const demoCredentials = { username: 'demo', password: 'test-demo-password', displayName: '데모 작가' };
+  assert.equal((await request('signup', 'POST', demoCredentials)).status, 201);
+  assert.equal((await request('login', 'POST', { demo: true })).status, 503);
+  env.DEMO_LOGIN_PASSWORD = demoCredentials.password;
+  const demoLogin = await request('login', 'POST', { demo: true, username: 'owner' });
+  assert.equal(demoLogin.status, 200);
+  assert.equal((await demoLogin.json()).viewer.username, 'demo');
+  assert.match(demoLogin.headers.get('set-cookie'), /__Host-websso_session=[0-9a-f]{64};/);
+  assert.equal((await request('login', 'POST', demoCredentials)).status, 200);
+
   const blocks = [{ kind: 'dialogue', text: '노을이 졌다.', speakerName: '하늘' }];
   const form = {
     date: '2020-01-01', promptId: 'sunset', blocks, tag: 'fiction', parentId: null,

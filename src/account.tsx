@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { changeSession } from './content';
 import type { Viewer } from './content';
@@ -18,27 +18,33 @@ export function AccountForm({ signup, next, onSuccess }: {
   next: string;
   onSuccess(): void;
 }) {
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState<'account' | 'demo' | null>(null);
+  const submitting = useRef(false);
   const [error, setError] = useState('');
   const title = signup ? '회원가입' : '로그인';
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    const values = new FormData(event.currentTarget);
-    setPending(true);
+  async function authenticate(values: Record<string, string | boolean>, mode: 'account' | 'demo') {
+    if (submitting.current) return;
+    submitting.current = true;
+    setPending(mode);
     setError('');
     try {
-      await changeSession(signup ? 'signup' : 'login', {
-        username: String(values.get('username') ?? ''),
-        password: String(values.get('password') ?? ''),
-        displayName: String(values.get('displayName') ?? ''),
-      });
+      await changeSession(signup ? 'signup' : 'login', values);
       onSuccess();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : '다시 시도해 주세요.');
     } finally {
-      setPending(false);
+      submitting.current = false;
+      setPending(null);
     }
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    void authenticate({
+      username: String(values.get('username') ?? ''),
+      password: String(values.get('password') ?? ''),
+      displayName: String(values.get('displayName') ?? ''),
+    }, 'account');
   }
 
   return <section className="account">
@@ -53,7 +59,9 @@ export function AccountForm({ signup, next, onSuccess }: {
       <label>비밀번호<input name="password" type="password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={12} maxLength={128} required aria-describedby={signup ? 'password-rule' : undefined} /></label>
       {signup && <p id="password-rule">12자 이상</p>}
       {error && <p className="over-limit" role="alert">{error}</p>}
-      <button className="button primary" type="submit" disabled={pending}>{pending ? '처리 중…' : title}</button>
+      <button className="button primary" type="submit" disabled={pending !== null}>{pending === 'account' ? '처리 중…' : title}</button>
+      {!signup && <button className="button" type="button" disabled={pending !== null}
+        onClick={() => void authenticate({ demo: true }, 'demo')}>{pending === 'demo' ? '데모 접속 중…' : '데모로 로그인'}</button>}
     </form>
     <p className="account-switch">{signup ? '이미 계정이 있나요?' : 'WebSso가 처음인가요?'}{' '}
       <a className="text-link" href={`/${signup ? 'login' : 'signup'}?next=${encodeURIComponent(next)}`}>{signup ? '로그인' : '회원가입'}</a>

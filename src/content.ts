@@ -120,9 +120,10 @@ const authErrors: Record<string, string> = {
   INVALID_CREDENTIALS: '아이디 또는 비밀번호가 올바르지 않아요.',
   USERNAME_TAKEN: '이미 사용 중인 아이디예요.',
   TOO_MANY_ATTEMPTS: '시도가 너무 많아요. 15분 뒤에 다시 시도해 주세요.',
+  DEMO_UNAVAILABLE: '지금은 데모 계정에 접속할 수 없어요. 잠시 뒤 다시 시도해 주세요.',
 };
 
-export async function changeSession(action: 'login' | 'signup' | 'logout', values?: Record<string, string>) {
+export async function changeSession(action: 'login' | 'signup' | 'logout', values?: Record<string, string | boolean>) {
   const response = await fetch(`/api/v1/${action}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-websso-request': '1' },
